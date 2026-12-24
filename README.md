@@ -14,7 +14,7 @@
 
 ## Ce que tu verras
 
-- **Un paysage selon le lieu :** bord de mer, grande ville, montagne, campagne, stade, gare ou aéroport. La plage de Seignosse, dans les Landes, a son propre décor.
+- **Un paysage selon le lieu :** bord de mer, grande ville, montagne, campagne, stade, gare ou aéroport.
 - **Une lumière selon l'heure :** lever du soleil rose, journée bleue, coucher orange, nuit étoilée.
 - **Le temps qu'il fait :** soleil, nuages, brume, pluie, orage, neige ou vent.
 - **La température** en gros chiffres pixel, et la courbe de la journée (sauf sur le petit format).
@@ -23,24 +23,23 @@
 ## Ce qu'il te faut
 
 - Un **iPhone ou un iPad** avec **iOS / iPadOS 26.4 ou plus récent**. Pour vérifier : *Réglages › Général › Informations*.
-- L'**app Claude** à jour, depuis l'App Store, et un compte Claude.
+- L'**app Claude** à jour, depuis l'App Store.
+- Un **abonnement Claude Pro, Max ou Ultra** : les widgets sont en bêta et ne sont pas inclus dans l'offre gratuite ([détails officiels](https://support.claude.com/fr/articles/18999074-creez-vos-propres-widgets-d-ecran-d-accueil-avec-claude-pour-ios)).
 
 Tu n'as rien à programmer, et **tu n'as aucune image à télécharger** : le widget va les chercher tout seul.
-
-> **Et Scriptable ?** Ce widget est fait pour l'app Claude. Il ne fonctionne pas dans l'app Scriptable.
 
 ## Installation pas à pas
 
 Compte quelques minutes. Si une étape coince, rien n'est cassé : tu peux recommencer autant de fois que tu veux.
 
-### Étape 1 : récupérer les deux fichiers
+### Étape 1 : télécharger les deux fichiers
 
-1. Sur ton iPhone, ouvre cette page dans Safari.
-2. Dans la liste des fichiers en haut, touche **`widget.js`**.
-3. Touche le bouton de téléchargement (une flèche vers le bas, « Download raw file »). S'il n'apparaît pas, ouvre d'abord le menu **⋯**.
-4. Reviens en arrière et fais pareil avec **`widget.json`**.
+Sur ton iPhone, touche ces deux liens l'un après l'autre :
 
-Les deux fichiers arrivent dans l'app **Fichiers**, dossier **Téléchargements**.
+- ⬇️ **[Télécharger widget.js](https://github.com/AxelCorral/meteo-pixel-widget/releases/latest/download/widget.js)**
+- ⬇️ **[Télécharger widget.json](https://github.com/AxelCorral/meteo-pixel-widget/releases/latest/download/widget.json)**
+
+Si Safari te demande une confirmation, touche **Télécharger**. Les deux fichiers arrivent dans l'app **Fichiers**, en général dans le dossier **Téléchargements**. Pas besoin de les ouvrir.
 
 ### Étape 2 : les donner à Claude
 
@@ -58,11 +57,12 @@ Reprends-les tels quels, sans changer le code ni le design.
 
 ### Étape 3 : le poser sur l'écran d'accueil
 
-1. Garde le doigt appuyé sur un endroit vide de l'écran d'accueil.
-2. Touche **Modifier**, puis **Ajouter un widget**.
-3. Cherche **Claude** et choisis **Widgets**.
-4. Choisis une taille, puis touche **Ajouter le widget**. Le grand format est le plus joli.
-5. Si un autre widget s'affiche, garde le doigt dessus, touche **Modifier le widget** et choisis **Météo pixel**.
+1. Ouvre l'app Claude une fois, pour que ton iPhone reçoive le widget.
+2. Garde le doigt appuyé sur un endroit vide de l'écran d'accueil, puis touche **Modifier**.
+3. Touche **Ajouter un widget** et choisis **Claude**.
+4. Fais défiler jusqu'à **Widgets**, dans la taille que tu veux. Le grand format est le plus joli.
+5. Touche **Ajouter le widget**. Un panneau s'ouvre : touche **Choisir**, puis **Météo pixel**.
+6. Touche à côté du panneau pour le fermer.
 
 ### Étape 4 : autoriser la position
 
@@ -78,7 +78,7 @@ Quand l'iPhone demande l'accès à ta position, accepte si tu veux la météo de
    - **écris un nom**, par exemple `Biarritz`, pour toujours voir cette ville ;
    - **laisse-le vide** pour suivre ta position.
 
-Les décors **stade, gare et aéroport** n'apparaissent qu'avec ta position, quand tu es sur place. Ils couvrent les grands stades, 276 gares et 64 aéroports français. Pour qu'ils soient fiables, active la **position exacte** si l'app te le propose.
+Les décors **stade, gare et aéroport** n'apparaissent qu'avec ta position, quand tu es sur place. Ils couvrent les grands stades, 276 gares et 64 aéroports français. Pour qu'ils soient fiables, active **Position exacte** (« Exact location ») sur la page du widget, dans l'app Claude.
 
 ## Les boutons
 
@@ -94,6 +94,9 @@ Le petit format n'a que le bouton **›**. Touche le texte pour revenir à maint
 
 **Je ne trouve pas « Claude » dans la liste des widgets.**
 Mets à jour l'app Claude et vérifie que tu as au moins iOS 26.4. Ouvre ensuite l'app une fois et réessaie. Si tu as activé « Exiger Face ID » pour l'app Claude, iOS cache ses widgets.
+
+**Le widget dit qu'il n'est pas disponible pour ce compte.**
+Ton offre Claude n'inclut pas les widgets : il faut Pro, Max ou Ultra.
 
 **« Météo pixel » n'apparaît pas parmi mes widgets.**
 Ouvre la conversation dans l'app Claude, touche la carte du widget, accepte ce qui est demandé, puis ajoute de nouveau le widget.
@@ -115,6 +118,12 @@ Vérifie ta connexion internet, puis touche **↻**. Si ça dure, le serveur d'i
 
 **Quand je touche un bouton, l'app Claude s'ouvre.**
 Vise bien le rond du bouton. Si ça continue, supprime le widget de l'écran d'accueil et ajoute-le de nouveau.
+
+## Et sur Android ?
+
+🤖 **Bientôt !** Une version Android est prévue. Elle n'est pas encore prête : les fichiers actuels sont faits pour iPhone et iPad.
+
+Une différence à connaître : sur Android, les widgets Claude n'ont pas accès à la position. Tu choisiras donc ta ville, et les décors stade, gare et aéroport ne s'afficheront pas tout seuls.
 
 ## Ta vie privée
 
@@ -152,7 +161,7 @@ Vise bien le rond du bouton. Si ça continue, supprime le widget de l'écran d'a
 
 ## What you will see
 
-- **A landscape for each kind of place:** seaside, big city, mountains, countryside, stadium, train station or airport. The beach of Seignosse, in south-west France, has its own scene.
+- **A landscape for each kind of place:** seaside, big city, mountains, countryside, stadium, train station or airport.
 - **Light that follows the clock:** pink sunrise, blue day, orange sunset, starry night.
 - **The actual weather:** sun, clouds, fog, rain, storm, snow or wind.
 - **The temperature** in big pixel digits, with a chart of the day (except in the small size).
@@ -161,24 +170,23 @@ Vise bien le rond du bouton. Si ça continue, supprime le widget de l'écran d'a
 ## What you need
 
 - An **iPhone or iPad** with **iOS / iPadOS 26.4 or later**. To check: *Settings › General › About*.
-- The latest **Claude app** from the App Store, and a Claude account.
+- The latest **Claude app** from the App Store.
+- A **Claude Pro, Max or Ultra plan**: widgets are in beta and are not part of the free plan ([official details](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios)).
 
 There is nothing to code and **no picture to download**: the widget fetches them by itself.
-
-> **What about Scriptable?** This widget is made for the Claude app. It does not run in the Scriptable app.
 
 ## Step-by-step installation
 
 It takes a few minutes. If you get stuck, nothing is broken: you can start again as often as you like.
 
-### Step 1: get the two files
+### Step 1: download the two files
 
-1. On your iPhone, open this page in Safari.
-2. In the list of files at the top, tap **`widget.js`**.
-3. Tap the download button (a down arrow, "Download raw file"). If you don't see it, open the **⋯** menu first.
-4. Go back and do the same with **`widget.json`**.
+On your iPhone, tap these two links one after the other:
 
-Both files land in the **Files** app, in the **Downloads** folder.
+- ⬇️ **[Download widget.js](https://github.com/AxelCorral/meteo-pixel-widget/releases/latest/download/widget.js)**
+- ⬇️ **[Download widget.json](https://github.com/AxelCorral/meteo-pixel-widget/releases/latest/download/widget.json)**
+
+If Safari asks you to confirm, tap **Download**. Both files land in the **Files** app, usually in the **Downloads** folder. You don't need to open them.
 
 ### Step 2: give them to Claude
 
@@ -196,11 +204,12 @@ Use them as they are, without changing the code or the design.
 
 ### Step 3: put it on your Home Screen
 
-1. Touch and hold an empty spot on the Home Screen.
-2. Tap **Edit**, then **Add Widget**.
-3. Search for **Claude** and choose **Widgets**.
-4. Pick a size, then tap **Add Widget**. The large one looks best.
-5. If another widget shows up, touch and hold it, tap **Edit Widget** and choose **Météo pixel**.
+1. Open the Claude app once, so your iPhone gets the widget.
+2. Touch and hold an empty spot on the Home Screen, then tap **Edit**.
+3. Tap **Add Widget** and choose **Claude**.
+4. Swipe to **Widgets** in the size you want. The large one looks best.
+5. Tap **Add Widget**. A sheet opens: tap **Choose**, then **Météo pixel**.
+6. Tap outside the sheet to close it.
 
 ### Step 4: allow your location
 
@@ -216,7 +225,7 @@ When the iPhone asks for your location, accept if you want the weather where you
    - **type a name**, for example `Biarritz`, to always see that city;
    - **leave it empty** to follow your location.
 
-The **stadium, station and airport** scenes only appear with your location, when you are there. They cover major stadiums, 276 stations and 64 airports, **in France only**. For reliable results, turn on **exact location** if the app offers it.
+The **stadium, station and airport** scenes only appear with your location, when you are there. They cover major stadiums, 276 stations and 64 airports, **in France only**. For reliable results, turn on **Exact location** on the widget's page in the Claude app.
 
 ## The buttons
 
@@ -232,6 +241,9 @@ The small size only has the **›** button. Tap the text to go back to now.
 
 **I can't find "Claude" in the list of widgets.**
 Update the Claude app and check that you have iOS 26.4 or later. Then open the app once and try again. If "Require Face ID" is on for the Claude app, iOS hides its widgets.
+
+**The widget says it isn't available for this account.**
+Your Claude plan doesn't include widgets: you need Pro, Max or Ultra.
 
 **"Météo pixel" is not among my widgets.**
 Open the chat in the Claude app, tap the widget's card, accept what it asks for, then add the widget again.
@@ -253,6 +265,12 @@ Check your internet connection, then tap **↻**. If it lasts, the picture serve
 
 **Tapping a button opens the Claude app.**
 Aim for the round button. If it keeps happening, remove the widget from the Home Screen and add it again.
+
+## What about Android?
+
+🤖 **Coming soon!** An Android version is planned. It is not ready yet: the current files are made for iPhone and iPad.
+
+One difference to know about: on Android, Claude widgets can't use your location. So you will pick your city, and the stadium, station and airport scenes won't show up by themselves.
 
 ## Your privacy
 
