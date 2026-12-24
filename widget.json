@@ -1,0 +1,36 @@
+{
+ "skill": "e73a1e9e.b2052510",
+ "harness": "1.1",
+ "name": "Météo pixel",
+ "prompt": "Widget météo en pixel art comme chatcn pixel-weather, sur ma localisation, avec un fond qui s'adapte à l'endroit où je suis : bord de mer, grande ville, montagne, campagne, stade, gare, aéroport, et la plage de Seignosse avec sa forêt. Il change avec l'heure et le temps",
+ "look": {
+  "level": 4,
+  "style": "Pixel lake card",
+  "idea": "Météo du lieu heure par heure dans son paysage",
+  "hero": "température en gros chiffres pixel",
+  "archetype": "picture",
+  "palette": "rose à l'aube, bleu le jour, orange au coucher, marine la nuit, gris-vert sous la pluie",
+  "type": "rounded"
+ },
+ "hosts": [
+  "geocoding-api.open-meteo.com",
+  "api.open-meteo.com",
+  "widget-meteo-pixel.vercel.app"
+ ],
+ "location": true,
+ "settings": [],
+ "input": true,
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  }
+ ]
+}
