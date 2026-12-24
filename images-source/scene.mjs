@@ -1,7 +1,9 @@
 // Paysages en pixel art tramé. Ici le ciel, la plage de Seignosse et le bord de mer ; les autres décors sont dans places.mjs.
 // Chaque cellule reçoit un ton continu de 0 à 4, tramé (Bayer 8x8) entre 5 encres qui suivent l'heure et la météo.
 import { clamp, lerp, smooth, hash, noise, fbm, BAYER } from "./base.mjs";
-import * as places from "./places.mjs";
+import { PLACES } from "./formats.mjs";
+import * as scenes from "./places.mjs"; import * as cities from "./cities.mjs";
+const places = Object.fromEntries(PLACES.slice(2).map(k => [k, scenes[k] ?? cities[k]])); places.front = scenes.front;
 
 // t (secondes) et arrive ne servent qu'à la vidéo : à t = 0, l'image est celle du widget
 // Couleurs, mélangées en OKLab

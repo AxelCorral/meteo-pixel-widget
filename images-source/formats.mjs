@@ -6,4 +6,5 @@ export const FORMATS = {
 };
 export const SKIES = ["clear", "partly", "cloudy", "fog", "rain", "storm", "snow", "wind"];
 
-export const PLACES = ["seignosse", "mer", "ville", "montagne", "campagne", "stade", "gare", "aeroport"];
+export const PLACES = ["seignosse", "mer", "ville", "montagne", "campagne", "stade", "gare", "aeroport", "desert", "jungle",
+  "paris", "londres", "newyork", "tokyo", "rome", "barcelone", "amsterdam", "venise", "athenes", "istanbul", "moscou", "dubai", "lecaire", "sydney", "rio", "sanfrancisco", "pekin", "hongkong", "singapour", "berlin"];
