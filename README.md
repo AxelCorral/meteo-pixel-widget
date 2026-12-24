@@ -12,6 +12,45 @@
 
 ---
 
+## Quelle version choisir ?
+
+| | Avec Scriptable | Avec Claude |
+| --- | --- | --- |
+| **Prix** | Gratuit | Abonnement Claude Pro, Max ou Ultra |
+| **iPhone** | iOS 17 ou plus récent pour les flèches | iOS 26.4 ou plus récent |
+| **Fichier à prendre** | `Meteo Pixel.js` | `widget.js` et `widget.json` |
+| **Guide** | 👉 **[Installer avec Scriptable](#installer-gratuitement-avec-scriptable)** | 👉 **[Installer avec Claude](#installer-avec-claude)** |
+
+⚠️ Les fichiers ne sont pas interchangeables : `widget.js` ne fait rien dans Scriptable.
+
+## Installer gratuitement avec Scriptable
+
+1. Installe **[Scriptable](https://apps.apple.com/app/scriptable/id1405459188)** depuis l'App Store (gratuit).
+2. Ouvre 👉 **[le code de Meteo Pixel.js](https://raw.githubusercontent.com/AxelCorral/meteo-pixel-widget/main/Meteo%20Pixel.js)**. Garde le doigt appuyé sur le texte, touche **Tout sélectionner**, puis **Copier**.
+3. Dans Scriptable, touche **+** et colle le code. Touche le nom du script en haut pour l'appeler `Meteo Pixel`.
+4. Touche **▶** et accepte la position. Le widget s'affiche en grand.
+5. Sur l'écran d'accueil, garde le doigt appuyé, puis **Modifier › Ajouter un widget › Scriptable**, et choisis une taille.
+6. Garde le doigt appuyé sur le widget, touche **Modifier le widget**, puis choisis **Meteo Pixel** dans **Script**.
+
+**Ville et langue :** au même endroit, remplis le champ **Parameter**.
+
+| Tu écris | Tu obtiens |
+| --- | --- |
+| rien | Ta position, en anglais |
+| `fr` | Ta position, en français |
+| `Tokyo` | Tokyo, en anglais |
+| `Tokyo, fr` | Tokyo, en français |
+
+Langues : `fr`, `en`, `es`, `de`, `it`, `pt`.
+
+**Rien ne se passe quand tu touches ▶ ?** Vérifie que la première ligne du script est `// Variables used by Scriptable.` Sinon, ce n'est pas le bon fichier ou il manque un bout : efface tout et recommence à l'étape 2.
+
+**Les flèches n'apparaissent pas ?** Mets Scriptable à jour depuis l'App Store. Si elles ne réagissent pas, retire le widget et ajoute-le de nouveau.
+
+## Installer avec Claude
+
+La suite de cette page concerne la version Claude : [ce qu'il te faut](#ce-quil-te-faut), puis [l'installation pas à pas](#installation-pas-à-pas).
+
 ## Nouveautés de la version 1.1
 
 - **20 grandes villes avec leurs monuments :** Paris, Londres, New York, Tokyo, Rome, Barcelone, Amsterdam, Venise, Athènes, Istanbul, Moscou, Dubaï, Le Caire, Sydney, Rio de Janeiro, San Francisco, Pékin, Hong Kong, Singapour et Berlin.
@@ -157,7 +196,8 @@ Une différence à connaître : sur Android, les widgets Claude n'ont pas accès
 
 | Élément | À quoi ça sert |
 | --- | --- |
-| `widget.js` et `widget.json` | Le widget : **les deux seuls fichiers dont tu as besoin** |
+| `Meteo Pixel.js` | Le widget pour **Scriptable** (gratuit) |
+| `widget.js` et `widget.json` | Le widget pour **Claude** (abonnement) |
 | `apercu/` | Les images et les vidéos |
 | `images-source/` | Pour les curieux : le code qui dessine tous les paysages |
 
@@ -181,6 +221,45 @@ Une différence à connaître : sur Android, les widgets Claude n'ont pas accès
 ▶️ **[Watch the demo video (37 s)](apercu/demo.mp4)** · 🆕 **[See what's new (49 s)](apercu/nouveautes.mp4)**
 
 > The pictures and the video are demos: the weather in them is made up, and on your iPhone the landscape is a still picture that changes through the day. The videos are in French, but the widget speaks 6 languages.
+
+## Which version should I pick?
+
+| | With Scriptable | With Claude |
+| --- | --- | --- |
+| **Price** | Free | Claude Pro, Max or Ultra plan |
+| **iPhone** | iOS 17 or later for the arrows | iOS 26.4 or later |
+| **File to use** | `Meteo Pixel.js` | `widget.js` and `widget.json` |
+| **Guide** | 👉 **[Install with Scriptable](#install-for-free-with-scriptable)** | 👉 **[Install with Claude](#install-with-claude)** |
+
+⚠️ The files are not interchangeable: `widget.js` does nothing in Scriptable.
+
+## Install for free with Scriptable
+
+1. Install **[Scriptable](https://apps.apple.com/app/scriptable/id1405459188)** from the App Store (free).
+2. Open 👉 **[the code of Meteo Pixel.js](https://raw.githubusercontent.com/AxelCorral/meteo-pixel-widget/main/Meteo%20Pixel.js)**. Touch and hold the text, tap **Select All**, then **Copy**.
+3. In Scriptable, tap **+** and paste the code. Tap the script's name at the top to call it `Meteo Pixel`.
+4. Tap **▶** and allow your location. The widget shows in its large size.
+5. Touch and hold the Home Screen, then **Edit › Add Widget › Scriptable**, and pick a size.
+6. Touch and hold the widget, tap **Edit Widget**, then choose **Meteo Pixel** under **Script**.
+
+**City and language:** in the same place, fill in **Parameter**.
+
+| You type | You get |
+| --- | --- |
+| nothing | Your location, in English |
+| `fr` | Your location, in French |
+| `Tokyo` | Tokyo, in English |
+| `Tokyo, fr` | Tokyo, in French |
+
+Languages: `fr`, `en`, `es`, `de`, `it`, `pt`.
+
+**Nothing happens when you tap ▶?** Check that the first line of the script is `// Variables used by Scriptable.` If not, it is the wrong file or part of it is missing: delete everything and start again from step 2.
+
+**No arrows?** Update Scriptable from the App Store. If they don't react, remove the widget and add it again.
+
+## Install with Claude
+
+The rest of this page is about the Claude version: [what you need](#what-you-need), then [the step-by-step installation](#step-by-step-installation).
 
 ## New in version 1.1
 
@@ -327,7 +406,8 @@ One difference to know about: on Android, Claude widgets can't use your location
 
 | Item | What it is for |
 | --- | --- |
-| `widget.js` and `widget.json` | The widget: **the only two files you need** |
+| `Meteo Pixel.js` | The widget for **Scriptable** (free) |
+| `widget.js` and `widget.json` | The widget for **Claude** (paid plan) |
 | `apercu/` | The pictures and videos |
 | `images-source/` | For the curious: the code that draws every landscape |
 
