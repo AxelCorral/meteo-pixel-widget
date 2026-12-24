@@ -1,0 +1,28 @@
+<resources>
+  <string name="app">Pixel Weather</string>
+  <string name="petit">Small</string>
+  <string name="moyen">Medium</string>
+  <string name="grand">Large</string>
+  <string name="avant">Previous hour</string>
+  <string name="apres">Next hour</string>
+  <string name="maintenant">Back to now</string>
+  <string name="apercu">Widget preview</string>
+  <string name="ville">City</string>
+  <string name="ville_aide">Leave it empty to use your location.</string>
+  <string name="ville_vide">My location</string>
+  <string name="langue">Language</string>
+  <string name="auto">Phone language</string>
+  <string name="valider">Save</string>
+  <string name="ajouter">Add the widget to the home screen</string>
+  <string name="ajouter_main">Touch and hold the home screen, then choose Widgets and Pixel Weather.</string>
+  <string name="suivi">Follow me around</string>
+  <string name="suivi_aide">To update the place when the app is closed, Android asks you to choose “Allow all the time”. Otherwise, the place updates when you open this app.</string>
+  <string name="toujours">Allow all the time</string>
+  <string name="charge">Loading the weather…</string>
+  <string name="erreur">No connection. The last known weather is shown.</string>
+  <string name="introuvable">City not found. Check the spelling.</string>
+  <string name="choisir">Allow location or type a city.</string>
+  <string name="perdu">Location not found yet. Turn on location, or type a city.</string>
+  <string name="pret">The widget is up to date.</string>
+  <string name="credits">Weather: Open-Meteo.com (CC BY 4.0). Climate: NASA POWER. Your location, rounded to about 1 km, is only sent to get the weather and the landscape.</string>
+</resources>

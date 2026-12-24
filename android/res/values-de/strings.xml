@@ -1,0 +1,28 @@
+<resources>
+  <string name="app">Pixelwetter</string>
+  <string name="petit">Klein</string>
+  <string name="moyen">Mittel</string>
+  <string name="grand">Groß</string>
+  <string name="avant">Vorherige Stunde</string>
+  <string name="apres">Nächste Stunde</string>
+  <string name="maintenant">Zurück zu jetzt</string>
+  <string name="apercu">Widget-Vorschau</string>
+  <string name="ville">Ort</string>
+  <string name="ville_aide">Leer lassen, um deinen Standort zu verwenden.</string>
+  <string name="ville_vide">Mein Standort</string>
+  <string name="langue">Sprache</string>
+  <string name="auto">Sprache des Telefons</string>
+  <string name="valider">Speichern</string>
+  <string name="ajouter">Widget zum Startbildschirm hinzufügen</string>
+  <string name="ajouter_main">Halte den Startbildschirm gedrückt und wähle Widgets und Pixelwetter.</string>
+  <string name="suivi">Unterwegs aktualisieren</string>
+  <string name="suivi_aide">Damit sich der Ort bei geschlossener App ändert, musst du „Immer zulassen“ wählen. Sonst wird der Ort beim Öffnen dieser App aktualisiert.</string>
+  <string name="toujours">Immer zulassen</string>
+  <string name="charge">Wetter lädt…</string>
+  <string name="erreur">Keine Verbindung. Das letzte bekannte Wetter wird angezeigt.</string>
+  <string name="introuvable">Ort nicht gefunden. Prüfe die Schreibweise.</string>
+  <string name="choisir">Erlaube den Standort oder gib einen Ort ein.</string>
+  <string name="perdu">Standort noch nicht gefunden. Schalte ihn ein oder gib einen Ort ein.</string>
+  <string name="pret">Das Widget ist aktuell.</string>
+  <string name="credits">Wetter: Open-Meteo.com (CC BY 4.0). Klima: NASA POWER. Dein auf etwa 1 km gerundeter Standort wird nur für Wetter und Landschaft gesendet.</string>
+</resources>

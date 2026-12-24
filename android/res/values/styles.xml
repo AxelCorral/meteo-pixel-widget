@@ -1,0 +1,8 @@
+<resources>
+  <style name="App" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">#071226</item><item name="android:statusBarColor">#071226</item><item name="android:navigationBarColor">#071226</item>
+    <item name="android:colorAccent">#FFF3D6</item><item name="android:textColorPrimary">#FFF3D6</item><item name="android:textColorHint">#A7AFBF</item>
+  </style>
+  <style name="Titre"><item name="android:textSize">17sp</item><item name="android:textColor">#FFF3D6</item><item name="android:fontFamily">sans-serif-medium</item><item name="android:layout_marginTop">24dp</item></style>
+  <style name="Aide"><item name="android:textSize">15sp</item><item name="android:textColor">#C9CEDA</item><item name="android:layout_marginTop">4dp</item></style>
+</resources>

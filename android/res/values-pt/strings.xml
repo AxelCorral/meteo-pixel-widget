@@ -1,0 +1,28 @@
+<resources>
+  <string name="app">Tempo pixel</string>
+  <string name="petit">Pequeno</string>
+  <string name="moyen">Médio</string>
+  <string name="grand">Grande</string>
+  <string name="avant">Hora anterior</string>
+  <string name="apres">Hora seguinte</string>
+  <string name="maintenant">Voltar a agora</string>
+  <string name="apercu">Pré-visualização do widget</string>
+  <string name="ville">Cidade</string>
+  <string name="ville_aide">Deixa vazio para usar a tua localização.</string>
+  <string name="ville_vide">A minha localização</string>
+  <string name="langue">Idioma</string>
+  <string name="auto">Idioma do telemóvel</string>
+  <string name="valider">Guardar</string>
+  <string name="ajouter">Adicionar o widget ao ecrã principal</string>
+  <string name="ajouter_main">Mantém premido o ecrã principal e escolhe Widgets e Tempo pixel.</string>
+  <string name="suivi">Seguir as minhas deslocações</string>
+  <string name="suivi_aide">Para mudar de lugar com a app fechada, o Android pede que escolhas «Permitir sempre». Caso contrário, o lugar atualiza-se quando abres esta app.</string>
+  <string name="toujours">Permitir sempre</string>
+  <string name="charge">A carregar o tempo…</string>
+  <string name="erreur">Sem ligação. É mostrado o último tempo conhecido.</string>
+  <string name="introuvable">Cidade não encontrada. Verifica a ortografia.</string>
+  <string name="choisir">Permite a localização ou escreve uma cidade.</string>
+  <string name="perdu">Localização ainda não encontrada. Ativa-a ou escreve uma cidade.</string>
+  <string name="pret">O widget está atualizado.</string>
+  <string name="credits">Tempo: Open-Meteo.com (CC BY 4.0). Clima: NASA POWER. A tua localização, arredondada a cerca de 1 km, só é enviada para obter o tempo e a paisagem.</string>
+</resources>

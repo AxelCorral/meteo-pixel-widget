@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/tout" android:layout_width="match_parent" android:layout_height="match_parent">
+  <ImageView android:id="@+id/image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/attente" />
+  <LinearLayout android:id="@+id/boutons" android:layout_width="match_parent" android:layout_height="58dp" android:layout_gravity="bottom" android:orientation="horizontal" android:visibility="gone">
+    <FrameLayout android:id="@+id/avant" android:layout_width="74dp" android:layout_height="match_parent" android:contentDescription="@string/avant" />
+    <FrameLayout android:id="@+id/maintenant" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:contentDescription="@string/maintenant" />
+    <FrameLayout android:id="@+id/apres" android:layout_width="74dp" android:layout_height="match_parent" android:contentDescription="@string/apres" />
+  </LinearLayout>
+</FrameLayout>

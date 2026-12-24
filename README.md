@@ -1,25 +1,31 @@
 # Météo pixel 🌅
 
-**Un widget météo en pixel art pour iPhone, dont le paysage change avec l'heure, le temps et l'endroit où tu es.**
+**Un widget météo en pixel art pour iPhone et Android, dont le paysage change avec l'heure, le temps et l'endroit où tu es.**
 
 🇫🇷 Français ci-dessous · 🇬🇧 [English version](#english)
+
+### Choisis ta version
+
+- ✨ **[Claude (abonnement)](#installer-avec-claude)**
+- 📱 **[iPhone gratuit](#installer-gratuitement-avec-scriptable)**, avec l'app Scriptable
+- 🤖 **[Android](#installer-sur-android)**, gratuit, avec une petite app à télécharger
 
 ![Dix aperçus du widget : plage, campagne, montagne, gare, ville, stade et aéroport, de jour, de nuit et sous l'orage](apercu/apercu.png)
 
 ▶️ **[Voir la vidéo de démo (37 s)](apercu/demo.mp4)** · 🆕 **[Voir les nouveautés (49 s)](apercu/nouveautes.mp4)**
 
-> Les images et la vidéo sont des démonstrations : la météo affichée y est inventée, et sur ton iPhone le paysage est une image fixe qui change au fil des heures.
+> Les images et la vidéo sont des démonstrations : la météo affichée y est inventée, et sur ton téléphone le paysage est une image fixe qui change au fil des heures.
 
 ---
 
 ## Quelle version choisir ?
 
-| | Avec Scriptable | Avec Claude |
-| --- | --- | --- |
-| **Prix** | Gratuit | Abonnement Claude Pro, Max ou Ultra |
-| **iPhone** | iOS 17 ou plus récent pour les flèches | iOS 26.4 ou plus récent |
-| **Fichier à prendre** | `Meteo Pixel.js` | `widget.js` et `widget.json` |
-| **Guide** | 👉 **[Installer avec Scriptable](#installer-gratuitement-avec-scriptable)** | 👉 **[Installer avec Claude](#installer-avec-claude)** |
+| | iPhone gratuit | Android | Claude |
+| --- | --- | --- | --- |
+| **Prix** | Gratuit | Gratuit | Abonnement Claude Pro, Max ou Ultra |
+| **Téléphone** | iPhone, iOS 17 ou plus récent pour les flèches | Android 8 ou plus récent | iPhone, iOS 26.4 ou plus récent |
+| **Fichier à prendre** | `Meteo Pixel.js` | `meteo-pixel.apk` | `widget.js` et `widget.json` |
+| **Guide** | 👉 **[iPhone gratuit](#installer-gratuitement-avec-scriptable)** | 👉 **[Android](#installer-sur-android)** | 👉 **[Claude](#installer-avec-claude)** |
 
 ⚠️ Les fichiers ne sont pas interchangeables : `widget.js` ne fait rien dans Scriptable.
 
@@ -46,6 +52,22 @@ Langues : `fr`, `en`, `es`, `de`, `it`, `pt`.
 **Rien ne se passe quand tu touches ▶ ?** Vérifie que la première ligne du script est `// Variables used by Scriptable.` Sinon, ce n'est pas le bon fichier ou il manque un bout : efface tout et recommence à l'étape 2.
 
 **Les flèches n'apparaissent pas ?** Mets Scriptable à jour depuis l'App Store. Si elles ne réagissent pas, retire le widget et ajoute-le de nouveau.
+
+## Installer sur Android
+
+1. Sur ton téléphone, touche ⬇️ **[Télécharger meteo-pixel.apk](https://github.com/AxelCorral/meteo-pixel-widget/releases/latest/download/meteo-pixel.apk)** (environ 300 Ko).
+2. Ouvre le fichier téléchargé. Android te prévient que l'app ne vient pas du Play Store : c'est normal. Autorise ton navigateur à installer des apps, puis touche **Installer**. Tu pourras retirer cette autorisation juste après.
+3. Ouvre **Météo pixel** et accepte la position, ou écris une ville et touche **Enregistrer**.
+4. Sous **Ajouter le widget à l'écran d'accueil**, touche **Petit**, **Moyen** ou **Grand**, puis confirme. Si rien ne s'affiche, appuie longuement sur l'écran d'accueil, puis choisis **Widgets › Météo pixel**.
+
+- **Changer la taille :** appuie longuement sur le widget, puis tire ses bords.
+- **Changer la ville ou la langue :** touche le paysage du widget. Chaque widget peut avoir sa propre ville.
+- **Regarder les autres heures :** touche **‹** et **›**. L'heure au milieu ramène à maintenant.
+- **Suivre tes déplacements :** Android demande de choisir **Toujours autoriser** pour la position. Sinon, le lieu change quand tu ouvres l'app.
+
+**La météo ne se met plus à jour ?** Certains téléphones endorment les apps pour économiser la batterie. Dans les réglages de l'app, choisis une batterie **sans restriction**.
+
+L'app n'a ni pub, ni compte, ni suivi. Son code est dans le dossier [`android/`](android). C'est une première version : si quelque chose ne va pas, dis-le dans l'onglet **Issues**, avec le modèle de ton téléphone.
 
 ## Installer avec Claude
 
@@ -179,24 +201,19 @@ Vérifie ta connexion internet et attends la prochaine recharge, dans l'heure. S
 **Quand je touche un bouton, l'app Claude s'ouvre.**
 Tu as sans doute la version 1.0 : passe à la [version 1.1](#nouveautés-de-la-version-11). Si ça continue, supprime le widget de l'écran d'accueil et ajoute-le de nouveau.
 
-## Et sur Android ?
-
-🤖 **Bientôt !** Une version Android est prévue. Elle n'est pas encore prête : les fichiers actuels sont faits pour iPhone et iPad.
-
-Une différence à connaître : sur Android, les widgets Claude n'ont pas accès à la position. Tu choisiras donc ta ville, et les décors stade, gare et aéroport ne s'afficheront pas tout seuls.
-
 ## Ta vie privée
 
 - Ta position, arrondie à environ 1 km, et le nom de ta ville sont envoyés à **Open-Meteo** pour obtenir la météo.
 - Pour reconnaître un désert ou une jungle, une position arrondie à environ 10 km peut être envoyée à un service de la **NASA**.
-- La comparaison avec les grandes villes, stades, gares et aéroports se fait **sur ton iPhone**.
+- La comparaison avec les grandes villes, stades, gares et aéroports se fait **sur ton téléphone**.
 - Les images viennent d'un serveur **Vercel**. Il ne reçoit pas ta position, mais l'adresse de l'image indique le type de décor ou la grande ville (« gare » ou « paris », par exemple). Comme tout site, il voit ton adresse IP.
 
 ## Que contient ce dépôt ?
 
 | Élément | À quoi ça sert |
 | --- | --- |
-| `Meteo Pixel.js` | Le widget pour **Scriptable** (gratuit) |
+| `Meteo Pixel.js` | Le widget pour **Scriptable** (iPhone gratuit) |
+| `android/` | Le code de l'app **Android** |
 | `widget.js` et `widget.json` | Le widget pour **Claude** (abonnement) |
 | `apercu/` | Les images et les vidéos |
 | `images-source/` | Pour les curieux : le code qui dessine tous les paysages |
@@ -216,7 +233,13 @@ Une différence à connaître : sur Android, les widgets Claude n'ont pas accès
 
 # Pixel Weather 🌅 (English)
 
-**A pixel-art weather widget for iPhone. Its landscape changes with the time of day, the weather and where you are.**
+### Pick your version
+
+- ✨ **[Claude (paid plan)](#install-with-claude)**
+- 📱 **[Free on iPhone](#install-for-free-with-scriptable)**, with the Scriptable app
+- 🤖 **[Android](#install-on-android)**, free, with a small app to download
+
+**A pixel-art weather widget for iPhone and Android. Its landscape changes with the time of day, the weather and where you are.**
 
 ▶️ **[Watch the demo video (37 s)](apercu/demo.mp4)** · 🆕 **[See what's new (49 s)](apercu/nouveautes.mp4)**
 
@@ -224,12 +247,12 @@ Une différence à connaître : sur Android, les widgets Claude n'ont pas accès
 
 ## Which version should I pick?
 
-| | With Scriptable | With Claude |
-| --- | --- | --- |
-| **Price** | Free | Claude Pro, Max or Ultra plan |
-| **iPhone** | iOS 17 or later for the arrows | iOS 26.4 or later |
-| **File to use** | `Meteo Pixel.js` | `widget.js` and `widget.json` |
-| **Guide** | 👉 **[Install with Scriptable](#install-for-free-with-scriptable)** | 👉 **[Install with Claude](#install-with-claude)** |
+| | Free on iPhone | Android | Claude |
+| --- | --- | --- | --- |
+| **Price** | Free | Free | Claude Pro, Max or Ultra plan |
+| **Phone** | iPhone, iOS 17 or later for the arrows | Android 8 or later | iPhone, iOS 26.4 or later |
+| **File to use** | `Meteo Pixel.js` | `meteo-pixel.apk` | `widget.js` and `widget.json` |
+| **Guide** | 👉 **[Free on iPhone](#install-for-free-with-scriptable)** | 👉 **[Android](#install-on-android)** | 👉 **[Claude](#install-with-claude)** |
 
 ⚠️ The files are not interchangeable: `widget.js` does nothing in Scriptable.
 
@@ -256,6 +279,22 @@ Languages: `fr`, `en`, `es`, `de`, `it`, `pt`.
 **Nothing happens when you tap ▶?** Check that the first line of the script is `// Variables used by Scriptable.` If not, it is the wrong file or part of it is missing: delete everything and start again from step 2.
 
 **No arrows?** Update Scriptable from the App Store. If they don't react, remove the widget and add it again.
+
+## Install on Android
+
+1. On your phone, tap ⬇️ **[Download meteo-pixel.apk](https://github.com/AxelCorral/meteo-pixel-widget/releases/latest/download/meteo-pixel.apk)** (about 300 KB).
+2. Open the downloaded file. Android warns you that the app doesn't come from the Play Store: that's expected. Allow your browser to install apps, then tap **Install**. You can take this permission back right after.
+3. Open **Pixel Weather** and allow your location, or type a city and tap **Save**.
+4. Under **Add the widget to the home screen**, tap **Small**, **Medium** or **Large**, then confirm. If nothing shows up, touch and hold the home screen, then choose **Widgets › Pixel Weather**.
+
+- **Change the size:** touch and hold the widget, then drag its edges.
+- **Change the city or language:** tap the widget's landscape. Each widget can have its own city.
+- **See the other hours:** tap **‹** and **›**. The hour in the middle goes back to now.
+- **Follow you around:** Android asks you to choose **Allow all the time** for the location. Otherwise, the place changes when you open the app.
+
+**The weather stopped updating?** Some phones put apps to sleep to save battery. In the app's settings, choose **unrestricted** battery use.
+
+The app has no ads, no account and no tracking. Its code is in the [`android/`](android) folder. This is a first version: if something is wrong, tell us in the **Issues** tab, with your phone's model.
 
 ## Install with Claude
 
@@ -389,24 +428,19 @@ Check your internet connection and wait for the next reload, within the hour. If
 **Tapping a button opens the Claude app.**
 You probably have version 1.0: move to [version 1.1](#new-in-version-11). If it keeps happening, remove the widget from the Home Screen and add it again.
 
-## What about Android?
-
-🤖 **Coming soon!** An Android version is planned. It is not ready yet: the current files are made for iPhone and iPad.
-
-One difference to know about: on Android, Claude widgets can't use your location. So you will pick your city, and the stadium, station and airport scenes won't show up by themselves.
-
 ## Your privacy
 
 - Your location, rounded to about 1 km, and the name of your city are sent to **Open-Meteo** to get the weather.
 - To recognise a desert or a jungle, a location rounded to about 10 km may be sent to a **NASA** service.
-- The comparison with big cities, stadiums, stations and airports happens **on your iPhone**.
+- The comparison with big cities, stadiums, stations and airports happens **on your phone**.
 - The pictures come from a **Vercel** server. It does not receive your location, but the picture's address names the kind of scene or the big city ("gare" or "paris", for example). Like any website, it sees your IP address.
 
 ## What is in this repository?
 
 | Item | What it is for |
 | --- | --- |
-| `Meteo Pixel.js` | The widget for **Scriptable** (free) |
+| `Meteo Pixel.js` | The widget for **Scriptable** (free on iPhone) |
+| `android/` | The code of the **Android** app |
 | `widget.js` and `widget.json` | The widget for **Claude** (paid plan) |
 | `apercu/` | The pictures and videos |
 | `images-source/` | For the curious: the code that draws every landscape |

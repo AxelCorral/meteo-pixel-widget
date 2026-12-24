@@ -1,0 +1,28 @@
+<resources>
+  <string name="app">Météo pixel</string>
+  <string name="petit">Petit</string>
+  <string name="moyen">Moyen</string>
+  <string name="grand">Grand</string>
+  <string name="avant">Heure précédente</string>
+  <string name="apres">Heure suivante</string>
+  <string name="maintenant">Revenir à maintenant</string>
+  <string name="apercu">Aperçu du widget</string>
+  <string name="ville">Ville</string>
+  <string name="ville_aide">Laisse vide pour utiliser ta position.</string>
+  <string name="ville_vide">Ma position</string>
+  <string name="langue">Langue</string>
+  <string name="auto">Langue du téléphone</string>
+  <string name="valider">Enregistrer</string>
+  <string name="ajouter">Ajouter le widget à l’écran d’accueil</string>
+  <string name="ajouter_main">Appuie longuement sur l’écran d’accueil, puis choisis Widgets et Météo pixel.</string>
+  <string name="suivi">Suivre mes déplacements</string>
+  <string name="suivi_aide">Pour changer de lieu quand l’app est fermée, Android te demande de choisir « Toujours autoriser ». Sinon, le lieu se met à jour quand tu ouvres cette app.</string>
+  <string name="toujours">Toujours autoriser</string>
+  <string name="charge">La météo arrive…</string>
+  <string name="erreur">Pas de connexion. La dernière météo connue est affichée.</string>
+  <string name="introuvable">Ville introuvable. Vérifie l’orthographe.</string>
+  <string name="choisir">Autorise la position ou écris une ville.</string>
+  <string name="perdu">Position introuvable pour l’instant. Active la localisation, ou écris une ville.</string>
+  <string name="pret">Le widget est à jour.</string>
+  <string name="credits">Météo : Open-Meteo.com (CC BY 4.0). Climat : NASA POWER. Ta position, arrondie à environ 1 km, sert seulement à obtenir la météo et le paysage.</string>
+</resources>
