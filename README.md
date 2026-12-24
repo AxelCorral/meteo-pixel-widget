@@ -6,15 +6,31 @@
 
 ![Dix aperçus du widget : plage, campagne, montagne, gare, ville, stade et aéroport, de jour, de nuit et sous l'orage](apercu/apercu.png)
 
-▶️ **[Voir la vidéo de démo (37 s)](apercu/demo.mp4)**
+▶️ **[Voir la vidéo de démo (37 s)](apercu/demo.mp4)** · 🆕 **[Voir les nouveautés (49 s)](apercu/nouveautes.mp4)**
 
 > Les images et la vidéo sont des démonstrations : la météo affichée y est inventée, et sur ton iPhone le paysage est une image fixe qui change au fil des heures.
 
 ---
 
+## Nouveautés de la version 1.1
+
+- **20 grandes villes avec leurs monuments :** Paris, Londres, New York, Tokyo, Rome, Barcelone, Amsterdam, Venise, Athènes, Istanbul, Moscou, Dubaï, Le Caire, Sydney, Rio de Janeiro, San Francisco, Pékin, Hong Kong, Singapour et Berlin.
+- **Deux nouveaux paysages :** le désert et la jungle, choisis selon le climat de l'endroit.
+- **6 langues :** français, anglais, espagnol, allemand, italien et portugais.
+- **Boutons :** le bouton ↻ disparaît, car il empêchait les autres de marcher sur l'écran d'accueil. La météo se recharge toute seule.
+
+![Les 20 grandes villes en pixel art, chacune avec ses monuments](apercu/villes.png)
+
+**Tu as déjà la version 1.0 ?** Télécharge les deux nouveaux fichiers ([étape 1](#étape-1--télécharger-les-deux-fichiers)), puis donne-les à Claude dans la conversation où tu as créé le widget, avec ce message :
+
+```text
+Mets à jour mon widget Météo pixel avec ces deux fichiers.
+Reprends-les tels quels, sans changer le code ni le design.
+```
+
 ## Ce que tu verras
 
-- **Un paysage selon le lieu :** bord de mer, grande ville, montagne, campagne, stade, gare ou aéroport.
+- **Un paysage selon le lieu :** bord de mer, grande ville, montagne, campagne, désert, jungle, stade, gare ou aéroport, et 20 grandes villes avec leurs monuments.
 - **Une lumière selon l'heure :** lever du soleil rose, journée bleue, coucher orange, nuit étoilée.
 - **Le temps qu'il fait :** soleil, nuages, brume, pluie, orage, neige ou vent.
 - **La température** en gros chiffres pixel, et la courbe de la journée (sauf sur le petit format).
@@ -80,13 +96,18 @@ Quand l'iPhone demande l'accès à ta position, accepte si tu veux la météo de
 
 Les décors **stade, gare et aéroport** n'apparaissent qu'avec ta position, quand tu es sur place. Ils couvrent les grands stades, 276 gares et 64 aéroports français. Pour qu'ils soient fiables, active **Position exacte** (« Exact location ») sur la page du widget, dans l'app Claude.
 
+## Choisir la langue
+
+Le widget suit la langue de ton iPhone. Pour en changer : garde le doigt appuyé sur le widget, touche **Modifier le widget**, puis **Langue**. Si la langue de ton iPhone n'est pas proposée, le widget s'affiche en anglais.
+
 ## Les boutons
 
 | Bouton | Ce qu'il fait |
 | --- | --- |
 | **‹** et **›** | Montrent l'heure d'avant ou d'après |
 | **L'heure** (au milieu) | Revient à maintenant |
-| **↻** | Recharge la météo |
+
+La météo se recharge toute seule, environ une fois par heure.
 
 Le petit format n'a que le bouton **›**. Touche le texte pour revenir à maintenant.
 
@@ -108,16 +129,16 @@ Recommence dans une nouvelle conversation, avec les deux fichiers et exactement 
 Vérifie l'orthographe, ou essaie la grande ville la plus proche.
 
 **La ville affichée n'est pas la bonne.**
-Touche **↻**, et vérifie que la position est autorisée pour Claude dans *Réglages › Confidentialité et sécurité › Service de localisation*. Sinon, écris la ville à la main.
+Vérifie que la position est autorisée pour Claude dans *Réglages › Confidentialité et sécurité › Service de localisation*. Sinon, écris la ville à la main.
 
 **Le décor ne change pas tout de suite quand je me déplace.**
-C'est normal : le widget se recharge environ une fois par heure. Touche **↻** pour aller plus vite.
+C'est normal : le widget se recharge environ une fois par heure.
 
 **Le paysage ne s'affiche pas.**
-Vérifie ta connexion internet, puis touche **↻**. Si ça dure, le serveur d'images est peut-être indisponible : signale-le dans l'onglet **Issues** de cette page.
+Vérifie ta connexion internet et attends la prochaine recharge, dans l'heure. Si ça dure, le serveur d'images est peut-être indisponible : signale-le dans l'onglet **Issues** de cette page.
 
 **Quand je touche un bouton, l'app Claude s'ouvre.**
-Vise bien le rond du bouton. Si ça continue, supprime le widget de l'écran d'accueil et ajoute-le de nouveau.
+Tu as sans doute la version 1.0 : passe à la [version 1.1](#nouveautés-de-la-version-11). Si ça continue, supprime le widget de l'écran d'accueil et ajoute-le de nouveau.
 
 ## Et sur Android ?
 
@@ -128,15 +149,16 @@ Une différence à connaître : sur Android, les widgets Claude n'ont pas accès
 ## Ta vie privée
 
 - Ta position, arrondie à environ 1 km, et le nom de ta ville sont envoyés à **Open-Meteo** pour obtenir la météo.
-- La comparaison avec les stades, gares et aéroports se fait **sur ton iPhone**.
-- Les images viennent d'un serveur **Vercel**. Il ne reçoit pas ta position, mais l'adresse de l'image indique le type de décor (« gare », par exemple). Comme tout site, il voit ton adresse IP.
+- Pour reconnaître un désert ou une jungle, une position arrondie à environ 10 km peut être envoyée à un service de la **NASA**.
+- La comparaison avec les grandes villes, stades, gares et aéroports se fait **sur ton iPhone**.
+- Les images viennent d'un serveur **Vercel**. Il ne reçoit pas ta position, mais l'adresse de l'image indique le type de décor ou la grande ville (« gare » ou « paris », par exemple). Comme tout site, il voit ton adresse IP.
 
 ## Que contient ce dépôt ?
 
 | Élément | À quoi ça sert |
 | --- | --- |
 | `widget.js` et `widget.json` | Le widget : **les deux seuls fichiers dont tu as besoin** |
-| `apercu/` | L'image et la vidéo de démo |
+| `apercu/` | Les images et les vidéos |
 | `images-source/` | Pour les curieux : le code qui dessine tous les paysages |
 
 ## Crédits
@@ -144,6 +166,7 @@ Une différence à connaître : sur Android, les widgets Claude n'ont pas accès
 - Widget, paysages et vidéo **réalisés avec [Claude](https://claude.ai)**, d'Anthropic. Projet personnel, sans lien officiel avec Anthropic.
 - Idée visuelle inspirée de [Pixel Weather, de chatcn](https://chatcn.dev/docs/components/pixel-weather). Les paysages ont été redessinés pour ce projet.
 - Données météo : [Open-Meteo.com](https://open-meteo.com/), licence CC BY 4.0.
+- Climat : [NASA POWER](https://power.larc.nasa.gov/).
 - Gares : [SNCF Open Data](https://ressources.data.sncf.com/), licence ODbL.
 - Stades et aéroports : [Wikidata](https://www.wikidata.org/), et Wikipédia pour les stades.
 
@@ -155,13 +178,29 @@ Une différence à connaître : sur Android, les widgets Claude n'ont pas accès
 
 **A pixel-art weather widget for iPhone. Its landscape changes with the time of day, the weather and where you are.**
 
-▶️ **[Watch the demo video (37 s)](apercu/demo.mp4)**
+▶️ **[Watch the demo video (37 s)](apercu/demo.mp4)** · 🆕 **[See what's new (49 s)](apercu/nouveautes.mp4)**
 
-> The pictures and the video are demos: the weather in them is made up, and on your iPhone the landscape is a still picture that changes through the day. The widget's own text is in French.
+> The pictures and the video are demos: the weather in them is made up, and on your iPhone the landscape is a still picture that changes through the day. The videos are in French, but the widget speaks 6 languages.
+
+## New in version 1.1
+
+- **20 big cities with their landmarks:** Paris, London, New York, Tokyo, Rome, Barcelona, Amsterdam, Venice, Athens, Istanbul, Moscow, Dubai, Cairo, Sydney, Rio de Janeiro, San Francisco, Beijing, Hong Kong, Singapore and Berlin.
+- **Two new landscapes:** desert and jungle, chosen from the local climate.
+- **6 languages:** French, English, Spanish, German, Italian and Portuguese.
+- **Buttons:** the ↻ button is gone, because it stopped the others from working on the Home Screen. The weather reloads by itself.
+
+![The 20 big cities in pixel art, each with its landmarks](apercu/villes.png)
+
+**Already have version 1.0?** Download the two new files ([step 1](#step-1-download-the-two-files)), then give them to Claude in the chat where you made the widget, with this message:
+
+```text
+Update my Météo pixel widget with these two files.
+Use them as they are, without changing the code or the design.
+```
 
 ## What you will see
 
-- **A landscape for each kind of place:** seaside, big city, mountains, countryside, stadium, train station or airport.
+- **A landscape for each kind of place:** seaside, big city, mountains, countryside, desert, jungle, stadium, train station or airport, plus 20 big cities with their landmarks.
 - **Light that follows the clock:** pink sunrise, blue day, orange sunset, starry night.
 - **The actual weather:** sun, clouds, fog, rain, storm, snow or wind.
 - **The temperature** in big pixel digits, with a chart of the day (except in the small size).
@@ -221,11 +260,15 @@ When the iPhone asks for your location, accept if you want the weather where you
 
 1. Touch and hold the widget.
 2. Tap **Edit Widget**.
-3. In the city field:
+3. In the city field, called **Ville**:
    - **type a name**, for example `Biarritz`, to always see that city;
    - **leave it empty** to follow your location.
 
 The **stadium, station and airport** scenes only appear with your location, when you are there. They cover major stadiums, 276 stations and 64 airports, **in France only**. For reliable results, turn on **Exact location** on the widget's page in the Claude app.
+
+## Choose the language
+
+The widget follows your iPhone's language. To change it: touch and hold the widget, tap **Edit Widget**, then **Langue** (language). If your iPhone's language is not on the list, the widget uses English.
 
 ## The buttons
 
@@ -233,7 +276,8 @@ The **stadium, station and airport** scenes only appear with your location, when
 | --- | --- |
 | **‹** and **›** | Show the hour before or after |
 | **The hour** (in the middle) | Goes back to now |
-| **↻** | Reloads the weather |
+
+The weather reloads by itself, about once an hour.
 
 The small size only has the **›** button. Tap the text to go back to now.
 
@@ -251,20 +295,20 @@ Open the chat in the Claude app, tap the widget's card, accept what it asks for,
 **Claude changed the look, or says it can't do it.**
 Start again in a new chat, with both files and the exact message from step 2.
 
-**The widget says "Ville introuvable" (city not found).**
+**The widget says "City not found".**
 Check the spelling, or try the nearest large city.
 
 **It shows the wrong city.**
-Tap **↻**, and check that Claude may use your location in *Settings › Privacy & Security › Location Services*. Otherwise, type the city yourself.
+Check that Claude may use your location in *Settings › Privacy & Security › Location Services*. Otherwise, type the city yourself.
 
 **The scene doesn't change right away when I move.**
-That's normal: the widget reloads about once an hour. Tap **↻** to speed it up.
+That's normal: the widget reloads about once an hour.
 
 **The landscape doesn't show.**
-Check your internet connection, then tap **↻**. If it lasts, the picture server may be down: please report it in this page's **Issues** tab.
+Check your internet connection and wait for the next reload, within the hour. If it lasts, the picture server may be down: please report it in this page's **Issues** tab.
 
 **Tapping a button opens the Claude app.**
-Aim for the round button. If it keeps happening, remove the widget from the Home Screen and add it again.
+You probably have version 1.0: move to [version 1.1](#new-in-version-11). If it keeps happening, remove the widget from the Home Screen and add it again.
 
 ## What about Android?
 
@@ -275,15 +319,16 @@ One difference to know about: on Android, Claude widgets can't use your location
 ## Your privacy
 
 - Your location, rounded to about 1 km, and the name of your city are sent to **Open-Meteo** to get the weather.
-- The comparison with stadiums, stations and airports happens **on your iPhone**.
-- The pictures come from a **Vercel** server. It does not receive your location, but the picture's address names the kind of scene ("gare", for example). Like any website, it sees your IP address.
+- To recognise a desert or a jungle, a location rounded to about 10 km may be sent to a **NASA** service.
+- The comparison with big cities, stadiums, stations and airports happens **on your iPhone**.
+- The pictures come from a **Vercel** server. It does not receive your location, but the picture's address names the kind of scene or the big city ("gare" or "paris", for example). Like any website, it sees your IP address.
 
 ## What is in this repository?
 
 | Item | What it is for |
 | --- | --- |
 | `widget.js` and `widget.json` | The widget: **the only two files you need** |
-| `apercu/` | The demo picture and video |
+| `apercu/` | The pictures and videos |
 | `images-source/` | For the curious: the code that draws every landscape |
 
 ## Credits
@@ -291,5 +336,6 @@ One difference to know about: on Android, Claude widgets can't use your location
 - Widget, landscapes and video **made with [Claude](https://claude.ai)**, by Anthropic. A personal project, not affiliated with Anthropic.
 - Visual idea inspired by [Pixel Weather by chatcn](https://chatcn.dev/docs/components/pixel-weather). The landscapes were redrawn for this project.
 - Weather data: [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0 licence.
+- Climate: [NASA POWER](https://power.larc.nasa.gov/).
 - Train stations: [SNCF Open Data](https://ressources.data.sncf.com/), ODbL licence.
 - Stadiums and airports: [Wikidata](https://www.wikidata.org/), plus Wikipedia for stadiums.

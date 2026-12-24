@@ -1,4 +1,4 @@
-// Les paysages (images/scene.mjs) sont des images préparées : 8 décors x 3 formats x 8 ciels x 24 heures
+// Les paysages (images/scene.mjs) sont des images préparées : 10 décors x 3 formats x 8 ciels x 24 heures
 const ART = "https://widget-meteo-pixel.vercel.app/v2/";
 const CREAM = "#FFF3D6";
 // couleur du premier plan de chaque image, pour que le bandeau la prolonge
@@ -16,7 +16,22 @@ const phaseOf = (h, rise, set) => (Math.abs(h - rise) <= 1.2 ? "dawn" : Math.abs
 // L'heure réelle, ramenée sur la journée type des images : lever à 6, coucher à 20
 const look = (hour, rise, set) => { const h = hour + 0.5, len = set - rise; return Math.round(h >= rise && h <= set ? 6 + ((h - rise) / len) * 14 : 20 + (((h - set + 24) % 24) / (24 - len)) * 10) % 24; };
 
-const wordOf = (code, cond, phase) => cond === "storm" ? "Orage" : cond === "snow" ? "Neige" : cond === "rain" ? (code >= 80 ? "Averses" : code <= 57 ? "Bruine" : code === 65 ? "Forte pluie" : "Pluie") : cond === "fog" ? (phase === "dawn" ? "Brume du matin" : "Brouillard") : cond === "wind" ? "Venteux" : cond === "cloudy" ? "Couvert" : cond === "partly" ? "Éclaircies" : phase === "night" ? "Nuit claire" : "Ensoleillé";
+// Le temps qu'il fait, en clé de SAY
+const wordOf = (code, cond, phase) => cond === "rain" ? (code >= 80 ? "showers" : code <= 57 ? "drizzle" : code === 65 ? "heavy" : "rain") : cond === "fog" ? (phase === "dawn" ? "mist" : "fog") : cond === "clear" ? (phase === "night" ? "night" : "sunny") : cond;
+const KEYS = "storm snow rain showers drizzle heavy fog mist wind cloudy partly night sunny rise set today days missing loading refresh here weather".split(" ");
+const SAY = Object.fromEntries(Object.entries({
+  fr: "Orage|Neige|Pluie|Averses|Bruine|Forte pluie|Brouillard|Brume|Venteux|Couvert|Éclaircies|Nuit claire|Ensoleillé|Lever|Coucher|Auj.|Prochains jours|Ville introuvable|Météo en route|Actualiser|Ma position|Météo",
+  en: "Storm|Snow|Rain|Showers|Drizzle|Heavy rain|Fog|Mist|Windy|Overcast|Partly cloudy|Clear night|Sunny|Sunrise|Sunset|Today|Next days|City not found|Weather on its way|Refresh|My location|Weather",
+  es: "Tormenta|Nieve|Lluvia|Chubascos|Llovizna|Lluvia fuerte|Niebla|Bruma|Ventoso|Cubierto|Intervalos|Despejado|Soleado|Amanece|Anochece|Hoy|Próximos días|Ciudad no encontrada|Cargando|Actualizar|Mi ubicación|Tiempo",
+  de: "Gewitter|Schnee|Regen|Schauer|Nieselregen|Starkregen|Nebel|Dunst|Windig|Bedeckt|Wolkig|Klare Nacht|Sonnig|Aufgang|Untergang|Heute|Nächste Tage|Ort nicht gefunden|Wetter lädt|Neu laden|Mein Standort|Wetter",
+  it: "Temporale|Neve|Pioggia|Rovesci|Pioviggine|Pioggia forte|Nebbia|Foschia|Ventoso|Coperto|Variabile|Notte serena|Soleggiato|Alba|Tramonto|Oggi|Prossimi giorni|Città non trovata|Caricamento|Aggiorna|La mia posizione|Meteo",
+  pt: "Trovoada|Neve|Chuva|Aguaceiros|Chuvisco|Chuva forte|Nevoeiro|Neblina|Ventoso|Encoberto|Parcial|Noite limpa|Sol|Nascer|Pôr do sol|Hoje|Próximos dias|Cidade não encontrada|A carregar|Atualizar|A minha posição|Tempo",
+}).map(([k, t]) => [k, Object.fromEntries(t.split("|").map((w, i) => [KEYS[i], w]))]));
+const LANGS = { "Français": "fr", "English": "en", "Español": "es", "Deutsch": "de", "Italiano": "it", "Português": "pt" };
+// Langue choisie dans Modifier le widget, sinon celle de l'iPhone, sinon l'anglais
+const langOf = ctx => { const own = (ctx.locale || "fr").slice(0, 2).toLowerCase(); return LANGS[settingsOf(ctx).option] ?? (SAY[own] ? own : "en"); };
+const hourOf = (h, ctx) => (langOf(ctx) === "fr" ? h + " h" : ctx.units.hours === 12 ? (h % 12 || 12) + (h < 12 ? " AM" : " PM") : h + ":00");
+const timeOf = (iso, ctx) => { const h = +iso.slice(11, 13), m = iso.slice(13, 16); return langOf(ctx) !== "fr" && ctx.units.hours === 12 ? (h % 12 || 12) + m + (h < 12 ? " AM" : " PM") : iso.slice(11, 16); };
 
 // Grands chiffres : des traits arrondis de 3 cellules, dessinés sur une grille fine, avec un contour sombre qui les détache du soleil et des nuages
 const SIX = [[8.5, 2], [6, 1.5], [4, 2.5], [1.5, 7], [1.5, 14.5], [4, 17.5], [7, 17.5], [9.5, 14.5], [9.5, 11.5], [7, 8.5], [4, 8.5], [1.5, 11]];
@@ -58,18 +73,29 @@ const STADIUMS = "Stade de France|48.9244|2.36;Parc des Princes|48.8414|2.2531;S
 // Gares les plus fréquentées (données ouvertes SNCF) et aéroports (Wikidata), comparés de la même façon
 const STATIONS = "Paris Gare du Nord|48.8802|2.3552;Paris Gare de Lyon|48.8449|2.3735;Paris Saint-Lazare|48.8762|2.3253;Paris Montparnasse|48.8412|2.3205;Lyon Part Dieu|45.7606|4.8594;Paris Est|48.8767|2.3584;Juvisy-sur-Orge|48.6892|2.3827;Magenta|48.8799|2.3584;Haussmann Saint-Lazare|48.8748|2.3286;Saint-Denis|48.9355|2.3460;Aulnay-sous-Bois|48.9318|2.4943;Saint-Michel Notre-Dame|48.8535|2.3455;La Défense|48.8931|2.2376;Bibliothèque François Mitterrand|48.8298|2.3768;Strasbourg|48.5850|7.7346;Lille Flandres|50.6366|3.0699;Le Bourget|48.9310|2.4257;Versailles Chantiers|48.7958|2.1359;Bordeaux Saint-Jean|44.8259|-0.5567;Garges - Sarcelles|48.9766|2.3908;Paris Austerlitz|48.8423|2.3649;Ermont - Eaubonne|48.9803|2.2718;Nantes|47.2161|-1.5424;Val de Fontenay|48.8542|2.4891;Marseille Saint-Charles|43.3027|5.3804;Melun|48.5277|2.6554;Noisy-le-Sec|48.8963|2.4593;Bondy|48.8942|2.4786;Houilles - Carrières-sur-Seine|48.9200|2.1851;Villeneuve-Saint-Georges|48.7301|2.4460;Asnières-sur-Seine|48.9058|2.2832;Rennes|48.1035|-1.6727;Épinay - Villetaneuse|48.9584|2.3287;Argenteuil|48.9469|2.2573;La Courneuve - Aubervilliers|48.9242|2.3844;Maisons-Alfort - Alfortville|48.8021|2.4270;Pierrefitte - Stains|48.9641|2.3721;Toulouse Matabiau|43.6112|1.4536;La Plaine Stade de France - Saint-Denis - Aubervilliers|48.9184|2.3626;Rosa Parks|48.8960|2.3740;Cergy Préfecture|49.0364|2.0798;Évry-Courcouronnes|48.6255|2.4286;Villiers-le-Bel - Gonesse - Arnouville|48.9942|2.4162;Corbeil-Essonnes|48.6140|2.4740;Poissy|48.9329|2.0414;Nice|43.7046|7.2619;Metz|49.1095|6.1766;Nancy|48.6899|6.1746;Grenoble|45.1915|5.7146;Lyon Perrache|45.7485|4.8257;Dijon|47.3234|5.0272;Rouen Rive Droite|49.4488|1.0941;Angers Saint-Laud|47.4646|-0.5568;Annemasse|46.1992|6.2365;Montpellier Saint-Roch|43.6047|3.8807;Mulhouse|47.7422|7.3424;Amiens|49.8907|2.3126;Creil|49.2638|2.4692;Lille Europe|50.6392|3.0758;Le Mans|47.9957|0.1926;Tours|47.3898|0.6937;Chambéry - Challes-les-Eaux|45.5713|5.9195;Saint-Étienne Châteaucreux|45.4434|4.3997;Cannes|43.5538|7.0197;Toulon|43.1284|5.9293;Colmar|48.0732|7.3470;Orléans|47.9080|1.9047;Reims|49.2590|4.0244;Clermont-Ferrand|45.7789|3.1005;Arras|50.2867|2.7819;Nîmes|43.8323|4.3658;Avignon TGV|43.9216|4.7861;Saint-Pierre-des-Corps|47.3861|0.7236;Caen|49.1764|-0.3476;Douai|50.3717|3.0900;Aix-en-Provence TGV|43.4552|5.3175;Thionville|49.3539|6.1695;Annecy|45.9020|6.1218;Poitiers|46.5823|0.3332;Valenciennes|50.3633|3.5171;Compiègne|49.4220|2.8237;Avignon Centre|43.9419|4.8053;Chartres|48.4482|1.4813;Valence TGV Rhône-Alpes Sud|44.9915|4.9787;Antibes|43.5858|7.1195;Sélestat|48.2601|7.4433;La Rochelle|46.1527|-1.1453;Valence|44.9280|4.8933;Besançon Viotte|47.2470|6.0220;Narbonne|43.1904|3.0059;Hazebrouck|50.7250|2.5413;Chantilly - Gouvieux|49.1872|2.4598;Villefranche-sur-Saône|45.9845|4.7208;Menton|43.7744|7.4933;Brest|48.3881|-4.4789;Nice Saint-Augustin|43.6707|7.2162;Nice Riquier|43.7056|7.2902;Bellegarde-sur-Valserine|46.1094|5.8235;Aix-les-Bains le Revard|45.6882|5.9094;Vannes|47.6652|-2.7525;Vienne|45.5212|4.8742;Dunkerque|51.0305|2.3690;Bourgoin-Jallieu|45.5840|5.2734;Angoulême|45.6536|0.1646;Vernon - Giverny|49.0913|1.4786;Montpellier Sud de France|43.5948|3.9246;Haguenau|48.8134|7.7827;Béthune|50.5214|2.6406;Lyon Jean Macé|45.7450|4.8414;Saint-Brieuc|48.5076|-2.7650;Les Aubrais|47.9268|1.9066;Le Havre|49.4930|0.1257;Beauvais|49.4265|2.0887;Lorient Bretagne Sud|47.7556|-3.3662;La Roche-sur-Foron|46.0676|6.3039;Lens|50.4268|2.8283;Libourne|44.9159|-0.2363;Bourg-en-Bresse|46.2004|5.2151;Molsheim|48.5371|7.5004;Perpignan|42.6963|2.8798;Limoges Bénédictins|45.8361|1.2674;Blois - Chambord|47.5854|1.3238;Saint-Malo|48.6469|-2.0042;Laval|48.0762|-0.7609;Lyon Vaise|45.7799|4.8040;Belfort|47.6333|6.8540;Thonon-les-Bains|46.3690|6.4817;Ambérieu-en-Bugey|45.9540|5.3424;Saint-Louis|47.5906|7.5560;Quimper|47.9945|-4.0921;Bayonne|43.4968|-1.4703;Béziers|43.3363|3.2189;Hagondange|49.2536|6.1645;Montargis|48.0069|2.7428;Saverne|48.7445|7.3621;Orry-la-Ville - Coye|49.1390|2.4900;Voiron|45.3640|5.5951;Saint-Nazaire|47.2864|-2.2111;Vierzon|47.2265|2.0598;Chalon-sur-Saône|46.7816|4.8435;Saint-Raphaël Valescure|43.4236|6.7691;Agen|44.2083|0.6209;Sète|43.4125|3.6966;Givors|45.5849|4.7661;Saint-Quentin|49.8400|3.2970;Calais|50.9535|1.8508;Charleville-Mézières|49.7679|4.7250;Pau|43.2918|-0.3696;Vichy|46.1270|3.4304;Dreux|48.7315|1.3702;Dax|43.7205|-1.0503;La Roche-sur-Yon|46.6721|-1.4356;Redon|47.6520|-2.0878;Cagnes-sur-Mer|43.6581|7.1486;Épernon|48.6052|1.6813;Mâcon|46.3026|4.8249;Montauban Ville Bourbon|44.0144|1.3415;Rive-de-Gier|45.5243|4.6066;Château-Thierry|49.0382|3.4095;Lyon Saint-Paul|45.7660|4.8271;Lisieux|49.1383|0.2311;Niort|46.3195|-0.4546;Ancenis|47.3693|-1.1778;Bourges|47.0941|2.3943;Auray|47.6802|-3.0000;Champagne-Ardenne TGV|49.2148|3.9946;Biganos Facture|44.6374|-0.9662;La Verpillière|45.6276|5.1509;Nevers|46.9873|3.1507;Riom - Châtel-Guyon|45.8900|3.1205;Brive-la-Gaillarde|45.1526|1.5287;Crépy-en-Valois|49.2312|2.8865;Bailleul|50.7292|2.7344;Châlons-en-Champagne|48.9553|4.3487;Clisson|47.0861|-1.2862;Périgueux|45.1874|0.7079;Saint-Agne|43.5797|1.4502;Troyes|48.2961|4.0653;Saint-Germain-au-Mont-d'Or|45.8884|4.8043;Les Arcs - Draguignan|43.4555|6.4825;Sens|48.1979|3.2678;Pessac|44.8046|-0.6319;Pont-à-Mousson|48.9006|6.0508;Savenay|47.3586|-1.9510;Saint-Chamond|45.4726|4.5169;Beaune|47.0231|4.8484;Arcachon|44.6590|-1.1652;Évreux Normandie|49.0187|1.1496;Libercourt|50.4802|3.0087;Carcassonne|43.2180|2.3518;Moirans|45.3222|5.5819;Épernay|49.0463|3.9598;Guingamp|48.5557|-3.1433;Vitré|48.1227|-1.2118;La Tour-du-Pin|45.5603|5.4501;Cenon|44.8563|-0.5336;Aubagne|43.2960|5.5666;Saumur|47.2690|-0.0714;Maintenon|48.5855|1.5921;Roanne|46.0394|4.0632;Dole|47.0961|5.4881;Lunéville|48.5882|6.4973;Orchies|50.4770|3.2489;Aulnoye-Aymeries|50.1975|3.8434;Nîmes Pont du Gard|43.8168|4.5077;Belleville sur Sâone|46.1119|4.7290;Yvetot|49.6220|0.7501;Boulogne-sur-Mer|50.7157|1.6096;Clermont de l'Oise|49.3853|2.4177;Juan les Pins|43.5709|7.1114;Laon|49.5706|3.6244;Épinal|48.1780|6.4418;Sablé-sur-Sarthe|47.8416|-0.3419;Saint-Omer|50.7536|2.2668;Abbeville|50.1022|1.8245;Montélimar|44.5591|4.7448;Le Péage-de-Roussillon|45.3718|4.7954;Laroche - Migennes|47.9610|3.5132;Lunel|43.6794|4.1311;Saintes|45.7487|-0.6179;Saint-Laurent-du-Var|43.6625|7.1944;Armentières|50.6808|2.8776;Langon|44.5554|-0.2555;Méru|49.2323|2.1325;Calais - Fréthun|50.9012|1.8109;Landerneau|48.4536|-4.2565;Sarrebourg|48.7381|7.0529;Obernai|48.4622|7.4888;Muret|43.4648|1.3244;Trouville - Deauville|49.3600|0.0842;Pont-Sainte-Maxence|49.3097|2.6029;Miramas|43.5807|5.0003;Grenoble Universités - Gières|45.1849|5.7847;Carnoles|43.7620|7.4814;Bréauté - Beuzeville|49.6034|0.4175;Morlaix|48.5780|-3.8325;L'Arbresle|45.8333|4.6183;Meximieux - Pérouges|45.9016|5.1935;Biarritz|43.4594|-1.5459;Tarbes|43.2400|0.0694;Montbéliard|47.5105|6.8014;Tergnier|49.6592|3.2972;Saint-Amand-les-Eaux|50.4433|3.4195;Montmélian|45.5031|6.0433;Moulins sur Allier|46.5613|3.3388;Pontcharra sur Bréda|45.4342|6.0079;Lyon Gorge de Loup|45.7661|4.8046;Cholet|47.0657|-0.8696;Amboise|47.4215|0.9813;Arles|43.6849|4.6320;Bischwiller|48.7658|7.8517;Agde|43.3173|3.4662;Uckange|49.3033|6.1568;Albigny - Neuville|45.8749|4.8329;Lamballe|48.4661|-2.5115;Cambrai|50.1766|3.2412;Les Sables-d'Olonne|46.4999|-1.7811;Saint-André-de-Cubzac|44.9913|-0.4405;Noyon|49.5774|3.0064;Templeuve|50.5286|3.1756;Dol-de-Bretagne|48.5442|-1.7505;Hyères|43.1089|6.1242;Brumath|48.7331|7.7004;Rumilly|45.8630|5.9479;Dieppe|49.9218|1.0811;Montluel|45.8478|5.0575;Chambly|49.1636|2.2405;Aix-en-Provence|43.5229|5.4453;Tourcoing|50.7168|3.1680;Soissons|49.3692|3.3381;Montfort-sur-Meu|48.1389|-1.9491;Marseille Blancarde|43.2961|5.4066;Saint-Clair - Les Roches|45.4504|4.7697;Tarare|45.8899|4.4392;Rochefort|45.9472|-0.9636;Besançon Franche-Comté TGV|47.3074|5.9532".split(";").map(s => s.split("|"));
 const AIRPORTS = "Paris-CDG|49.0097|2.5478|3.2;Paris-Orly|48.7233|2.3794;Bâle-Mulhouse|47.5997|7.5316;Nice-Côte d'Azur|43.6653|7.2150;Lyon-Saint-Exupéry|45.7256|5.0811;Marseille-Provence|43.4367|5.2150;Toulouse-Blagnac|43.6350|1.3678;Paris-Le Bourget|48.9600|2.4350;Paris-Beauvais|49.4544|2.1128;Nantes Atlantique|47.1569|-1.6078;Bordeaux-Mérignac|44.8283|-0.7156;Roland-Garros|-20.8900|55.5164;Strasbourg-Entzheim|48.5419|7.6344;Ajaccio|41.9239|8.8025;Brest Bretagne|48.4472|-4.4217;Montpellier-Méditerranée|43.5789|3.9593;Biarritz-Pays basque|43.4683|-1.5233;Rennes-Bretagne|48.0683|-1.7261;Figari Sud Corse|41.5022|9.0967;Félix-Éboué|4.8197|-52.3619;Lille-Lesquin|50.5633|3.0869;Dzaoudzi-Pamandzi|-12.8067|45.2806;Grenoble-Isère|45.3631|5.3328;Aimé-Césaire|14.5922|-60.9964;Perpignan-Rivesaltes|42.7406|2.8706;Maryse-Condé|16.2642|-61.5258;Tarbes-Lourdes-Pyrénées|43.1850|-0.0019;Bastia Poretta|42.5500|9.4847;Caen-Carpiquet|49.1733|-0.4500;Calvi-Sainte-Catherine|42.5250|8.7900;Pau-Pyrénées|43.3800|-0.4186;Deauville-Normandie|49.3653|0.1542;Carcassonne-Salvaza|43.2158|2.3086;Toulon-Hyères|43.0972|6.1461;Metz-Nancy-Lorraine|48.9783|6.2467;Limoges-Bellegarde|45.8608|1.1803;Châlons-Vatry|48.7733|4.2061;La Rochelle-île de Ré|46.1792|-1.1953;Clermont-Ferrand Auvergne|45.7858|3.1625;Poitiers-Biard|46.5875|0.3067;Avignon-Provence|43.9067|4.9019;Saint-Étienne-Loire|45.5342|4.2972;Bergerac-Dordogne-Périgord|44.8244|0.5206;Chambéry-Savoie|45.6392|5.8800;Nîmes-Garons|43.7575|4.4164;Béziers-Vias|43.3233|3.3533;Rodez-Aveyron|44.4078|2.4828;Tours Val de Loire|47.4319|0.7231;Dole-Jura|47.0422|5.4244;Quimper-Bretagne|47.9750|-4.1678;Golfe de Saint-Tropez-La Môle|43.2054|6.4816;Dinard Pleurtuit Saint-Malo|48.5878|-2.0800;Agen-La Garenne|44.1747|0.5906;Cannes-Mandelieu|43.5464|6.9542;Annecy Haute-Savoie Mont-Blanc|45.9308|6.1064;Lorient Bretagne Sud|47.7606|-3.4400;Havre-Octeville|49.5339|0.0881;Aurillac|44.8975|2.4167;Le Touquet-Élisabeth II|50.5147|1.6275;Brive-Vallée de la Dordogne|45.0397|1.4856;Angers-Loire|47.5603|-0.3122;Lannion|48.7544|-3.4719;Castres-Mazamet|43.5550|2.2906;Rouen Vallée de Seine|49.3908|1.1839".split(";").map(s => s.split("|"));
+// Grandes villes qui ont leur propre paysage : décor|latitude|longitude|rayon en km
+const CITIES = "paris|48.8566|2.3522|11;londres|51.5074|-0.1278|18;newyork|40.7306|-73.9866|20;tokyo|35.6812|139.7300|20;rome|41.8931|12.4828|14;barcelone|41.3888|2.1590|9;amsterdam|52.3740|4.8897|9;venise|45.4371|12.3327|8;athenes|37.9755|23.7348|12;istanbul|41.0200|28.9700|20;moscou|55.7522|37.6156|20;dubai|25.1500|55.2500|25;lecaire|30.0300|31.2200|22;sydney|-33.8678|151.2073|18;rio|-22.9400|-43.2000|22;sanfrancisco|37.7749|-122.4194|12;pekin|39.9075|116.3972|22;hongkong|22.3000|114.1700|15;singapour|1.3200|103.8400|22;berlin|52.5200|13.4050|18".split(";").map(s => s.split("|"));
 const km = (a, b, c, d) => Math.hypot(a - c, (b - d) * Math.cos((a * Math.PI) / 180)) * 111.2;
 // Le lieu le plus proche d'une liste, s'il est à moins de reach km (ou de son propre rayon)
 const nearest = (list, la, lo, reach) => { const [far, hit] = list.map(s => [km(la, lo, +s[1], +s[2]), s]).sort((x, y) => x[0] - y[0])[0]; return far < +(hit[3] ?? reach) ? hit[0] : null; };
 const ask = async (url, what) => { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status + " for " + what); return r.json(); };
-const lookUp = async (name, count) => (await ask("https://geocoding-api.open-meteo.com/v1/search?count=" + count + "&language=fr&name=" + encodeURIComponent(name), "geocoding")).results ?? [];
-// Quel décor : 28 altitudes autour du lieu (0 = la mer), puis la population et le relief
+// La ville est cherchée dans la langue de l'iPhone : 東京 n'est trouvé qu'en japonais
+const lookUp = async (name, count, locale) => (await ask("https://geocoding-api.open-meteo.com/v1/search?count=" + count + "&language=" + (locale || "fr").slice(0, 2).toLowerCase() + "&name=" + encodeURIComponent(name), "geocoding")).results ?? [];
+// Désert ou jungle : moyennes de pluie (mm) et de température (°C) de la NASA, sur 20 ans. Le lieu est arrondi à 0,1°
+const climateOf = async (la, lo) => {
+  const p = (await ask("https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=" + lo.toFixed(1) + "&latitude=" + la.toFixed(1) + "&format=JSON", "climate")).properties.parameter;
+  const rain = p.PRECTOTCORR.ANN * 365, warm = p.T2M.ANN;
+  return warm > 0 && rain < 10 * warm + 150 ? "desert" : rain >= 1500 && Math.min(...Object.values(p.T2M)) >= 18 ? "jungle" : null;
+};
+// Quel décor : 28 altitudes autour du lieu (autour de 0 = la mer, bien plus bas = une cuvette sèche), puis la population et le relief
 const decorOf = async (la, lo, people) => {
   if (km(la, lo, 43.69, -1.41) < 5.5) return "seignosse";
   const spots = [[la, lo], ...[[2, 8], [4, 12], [8, 8]].flatMap(([d, n]) => Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI; return [la + (d * Math.cos(a)) / 111.2, lo + (d * Math.sin(a)) / (111.2 * Math.cos((la * Math.PI) / 180))]; }))];
   const high = (await ask("https://api.open-meteo.com/v1/elevation?latitude=" + spots.map(p => p[0].toFixed(3)) + "&longitude=" + spots.map(p => p[1].toFixed(3)), "elevation")).elevation;
-  if (high.slice(1, 21).filter(h => h <= 0).length >= 3) return "mer";
+  if (high.slice(1, 21).filter(h => h <= 0 && h > -10).length >= 3) return "mer";
   if (people >= 100000) return "ville";
+  const wild = Math.abs(la) < 48 ? await climateOf(la, lo) : null;
+  if (wild) return wild;
   if (high[0] >= 600 || Math.max(...high) - high[0] >= 500) return "montagne";
   return people >= 40000 ? "ville" : "campagne";
 };
@@ -89,9 +115,9 @@ const view = ctx => {
   const hour = ctx.state.pick && ctx.state.pick.date === date ? ctx.state.pick.hour : now.hour;
   const at = hours.find(h => h.hour === hour) ?? hours[hours.length - 1];
   const rise = clockOf(d.days[day].rise), set = clockOf(d.days[day].set);
-  const cond = condOf(at.code, at.wind), phase = phaseOf(at.hour, rise, set), word = wordOf(at.code, cond, phase);
-  const sun = at.hour === Math.floor(set) ? "Coucher " + d.days[day].set.slice(11, 16) : at.hour === Math.floor(rise) ? "Lever " + d.days[day].rise.slice(11, 16) : "";
-  return { d, day, date, hours, at, nowHour: now.hour, isNow: at.hour === now.hour, rise, set, cond, phase, word, sun, ground: "#" + DARK[cond][look(at.hour, rise, set)], art: cond + "-" + look(at.hour, rise, set), temp: Math.round(at.temp) };
+  const cond = condOf(at.code, at.wind), phase = phaseOf(at.hour, rise, set), say = SAY[langOf(ctx)], word = say[wordOf(at.code, cond, phase)];
+  const sun = at.hour === Math.floor(set) ? say.set + " " + timeOf(d.days[day].set, ctx) : at.hour === Math.floor(rise) ? say.rise + " " + timeOf(d.days[day].rise, ctx) : "";
+  return { d, say, place: d.place || say.here, clock: hourOf(at.hour, ctx), day, date, hours, at, nowHour: now.hour, isNow: at.hour === now.hour, rise, set, cond, phase, word, sun, ground: "#" + DARK[cond][look(at.hour, rise, set)], art: cond + "-" + look(at.hour, rise, set), temp: Math.round(at.temp) };
 };
 const unitOf = ctx => (ctx.units.temperature === "fahrenheit" ? "F" : "C");
 
@@ -102,47 +128,59 @@ const step = (ctx, n, round = false) => {
   ctx.state.pick = hour === v.nowHour ? null : { date: v.date, hour };
 };
 
-const press = (action, label, hidden, ...kids) => Button({ action, hidden }, ZStack({ width: 32, height: 32, clip: "capsule", background: "#FFF3D62B" }, ...kids));
-const arrow = (dir, v, round = false) => press(dir < 0 ? "back" : "next", dir < 0 ? "Heure précédente" : "Heure suivante", !round && (dir < 0 ? v.at.hour <= 0 : v.at.hour >= 23), Icon(dir < 0 ? "caret-left" : "caret-right", { font: 17, weight: "bold", color: CREAM, label: dir < 0 ? "Heure précédente" : "Heure suivante" }));
-const hourKey = (v, width) => Button({ action: "today" }, Text(v.isNow ? v.at.hour + " h" : v.at.hour + " h ↺", { font: 15, weight: "semibold", color: CREAM, lineLimit: 1, width, height: 32 }));
-const refresh = () => press("refresh", "Actualiser", false, Icon("arrow-clockwise", { font: 17, color: CREAM, label: "Actualiser" }));
-const bars = (v, width, height) => { const t = v.hours.map(h => h.temp), lo = Math.min(...t) - 3; return Chart({ type: "bar", data: v.hours.map(h => ({ x: String(h.hour), y: h.temp })), domain: [lo, Math.max(...t)], color: CREAM, highlight: v.at.hour, xAxis: false, yAxis: false, barWidth: 0.7, barRadius: 1, width, height }); };
+// Boutons larges et posés sans offset : un doigt à côté d'un bouton ouvre Claude
+const press = (action, width, hidden, ...kids) => Button({ action, hidden }, ZStack({ width, height: 36, clip: "capsule", background: "#FFF3D62B" }, ...kids));
+const bottom = (W, H, gap, ...kids) => VStack({ spacing: 0, width: W, height: H }, Spacer({ minLength: 0 }), ...kids, Rectangle({ fill: "clear", width: W, height: gap }));
+const arrow = (dir, v, round = false) => press(dir < 0 ? "back" : "next", round ? 40 : 52, !round && (dir < 0 ? v.at.hour <= 0 : v.at.hour >= 23), Icon(dir < 0 ? "caret-left" : "caret-right", { font: 17, weight: "bold", color: CREAM, label: dir < 0 ? "Heure précédente" : "Heure suivante" }));
+const hourKey = (v, width) => Button({ action: "today" }, Text(v.isNow ? v.clock : v.clock + " ↺", { font: 15, weight: "semibold", color: CREAM, lineLimit: 1, minScale: 0.7, width, height: 36 }));
+// Pas de bouton Actualiser : une action qui charge des données bloque tous les boutons du widget sur l'écran d'accueil (essais du 24/12/2026).
+// La météo se recharge chaque heure. L'action ne sert que tant qu'il n'y a rien à montrer.
+// Les barres en deux tracés simples : ni graphique natif, ni ombre, pour rester aussi léger que le petit format
+const bars = (v, width, height) => {
+  const t = v.hours.map(h => h.temp), lo = Math.min(...t) - 3, span = Math.max(...t) - lo, now = v.hours.findIndex(h => h.hour === v.at.hour);
+  const bar = (h, i) => { const x = (i + 0.15) / t.length, X = (i + 0.85) / t.length, y = 1 - (h.temp - lo) / span; return [["M", x, 1], ["L", x, y], ["L", X, y], ["L", X, 1], ["Z"]]; };
+  const draw = (keep, fill, label) => Path({ d: v.hours.flatMap((h, i) => (keep(i) ? bar(h, i) : [])), fill, width, height, label });
+  return ZStack({ width, height }, draw(i => i !== now, CREAM + "59", "Températures de la journée"), draw(i => i === now, CREAM, "Heure affichée"));
+};
 const txt = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: CREAM, lineLimit: 1, minScale: 0.8, ...o });
 const root = (bg, ...kids) => ZStack({ align: "topLeading", fullBleed: true, padding: 0, maxWidth: "infinity", maxHeight: "infinity", frameAlign: "topLeading", containerBackground: { linear: [bg, bg] }, color: CREAM, tint: CREAM, design: "rounded" }, ...kids);
 const left = width => ({ width, frameAlign: "leading" });
 
-const picture = (v, format, width, height) => Image(ART + v.d.decor + "/" + format + "-" + v.art + ".png", { mode: "fill", width, height, label: v.word });
+const picture = (v, format, width, height) => Image(ART + v.d.decor + "/" + format + "-" + v.art + ".png", { mode: "fill", width, height, label: "Paysage" });
 const band = (v, width, y, height) => Rectangle({ fill: v.ground, width, height, offset: { x: 0, y } });
-// Halo léger et ombre fine derrière la ville et la météo seulement : le texte reste lisible, le soleil garde son éclat
-const veil = v => Rectangle({ fill: { radial: [v.ground + "80", v.ground + "4D", v.ground + "00"], radius: 46 }, width: 92, height: 92, scale: 2, offset: { x: 30, y: -4 } });
-const lift = v => ({ shadow: { color: v.ground, radius: 2, x: 0, y: 1 } });
+// Fondu léger en haut : la ville et la météo restent lisibles
+const veil = v => Rectangle({ fill: { linear: [v.ground + "99", v.ground + "00"], from: "top", to: "bottom" }, maxWidth: "infinity", height: 108 });
 const heading = (v, ctx, W, font, height) => HStack({ align: "top", spacing: 8, width: W, padding: { horizontal: 20, top: 20 } },
-  VStack({ align: "leading", spacing: 6, maxWidth: "infinity", frameAlign: "leading" }, txt(v.d.place, font, "semibold", lift(v)), txt(v.sun || v.word, 15, "regular", lift(v))), degrees(v, ctx, height));
+  VStack({ align: "leading", spacing: 6, maxWidth: "infinity", frameAlign: "leading" }, txt(v.place, font, "semibold"), txt(v.sun || v.word, 15, "regular")), degrees(v, ctx, height));
 
 // Bloc complet (grand format) : paysage, puis les heures sur le premier plan sombre qui commence à floor
-const big = (ctx, v, W, H, floor, withRefresh = true) => {
+const big = (ctx, v, W, H, floor) => {
   const inner = W - 40;
-  return ZStack({ align: "topLeading", width: W, height: H, frameAlign: "topLeading" },
-    picture(v, "l", W, Math.min(H, 358)), veil(v), band(v, W, floor, H - floor), heading(v, ctx, W, 20, 54),
-    VStack({ spacing: 4, width: W, offset: { y: floor + 6 }, padding: { horizontal: 20 } },
-      bars(v, inner, 36),
-      HStack({ spacing: 0, width: inner }, ["0 h", "6 h", "12 h", "18 h"].map(s => txt(s, 13, "regular", left(inner / 4)))),
-      HStack({ spacing: 8, width: inner, padding: { top: 8 } }, arrow(-1, v), hourKey(v, inner - (withRefresh ? 120 : 80)), arrow(1, v), withRefresh ? refresh() : null)));
+  return [picture(v, "l", W, Math.min(H, 358)), veil(v), band(v, W, floor, H - floor), heading(v, ctx, W, 20, 54),
+    bottom(W, H, H < 330 ? 4 : 16, VStack({ spacing: 4, width: W, padding: { horizontal: 20 } },
+      bars(v, inner, 32),
+      HStack({ spacing: 0, width: inner }, [0, 6, 12, 18].map(h => txt(hourOf(h, ctx), 13, "regular", left(inner / 4)))),
+      HStack({ spacing: 8, width: inner, padding: { top: 6 } }, arrow(-1, v), hourKey(v, inner - 120), arrow(1, v))))];
 };
 
-const dayRow = (x, i) => HStack({ spacing: 8, height: 32, maxWidth: "infinity" },
-  txt(i === 0 ? "Auj." : new Intl.DateTimeFormat("fr-FR", { weekday: "short", timeZone: "UTC" }).format(new Date(x.date + "T12:00:00Z")), 15, "semibold", left(48)),
-  txt(wordOf(x.code, condOf(x.code, 0), "day"), 15, "regular", { maxWidth: "infinity", frameAlign: "leading" }),
+const boxed = (W, H, layers) => ZStack({ align: "topLeading", width: W, height: H, frameAlign: "topLeading" }, ...layers);
+
+const dayRow = ctx => (x, i) => HStack({ spacing: 8, height: 32, maxWidth: "infinity" },
+  txt(i === 0 ? SAY[langOf(ctx)].today : new Intl.DateTimeFormat(langOf(ctx), { weekday: "short", timeZone: "UTC" }).format(new Date(x.date + "T12:00:00Z")), 15, "semibold", left(48)),
+  txt(SAY[langOf(ctx)][wordOf(x.code, condOf(x.code, 0), "day")], 15, "regular", { maxWidth: "infinity", frameAlign: "leading" }),
   txt(Math.round(x.lo) + "° / " + Math.round(x.hi) + "°", 15, "semibold", { width: 92, frameAlign: "trailing", monospacedDigit: true }));
 
 const empty = ctx => root("#071226", VStack({ spacing: 8, maxWidth: "infinity", maxHeight: "infinity", padding: 20 },
   Icon("cloud-sun", { font: 34, style: "duotone", color: CREAM, fill: "#2A4A74" }),
-  txt(ctx.state.missing ? "Ville introuvable" : "Météo en route", 15, "semibold"),
-  Button({ action: "refresh" }, txt("Actualiser", 15, "semibold", { height: 36, padding: { horizontal: 14 }, clip: "capsule", background: "#FFF3D62B" }))));
+  txt(SAY[langOf(ctx)][ctx.state.missing ? "missing" : "loading"], 15, "semibold"),
+  Button({ action: "refresh" }, txt(SAY[langOf(ctx)].refresh, 15, "semibold", { height: 36, padding: { horizontal: 14 }, clip: "capsule", background: "#FFF3D62B" }))));
 
 widget = {
   layout: 2,
-  settings: { location: { title: "Ville", type: "text", default: "", reload: true } },
+  settings: {
+    location: { title: "Ville", type: "text", default: "", reload: true },
+    option: { title: "Langue", type: "list", choices: ["Automatique", "Français", "English", "Español", "Deutsch", "Italiano", "Português"], default: "Automatique" },
+  },
   perSettings: ["data", "missing"],
   initialState: { data: null, missing: false, pick: null },
   refreshMinutes: 60,
@@ -150,27 +188,29 @@ widget = {
     const typed = (settingsOf(ctx).location || "").trim(), old = ctx.state.data;
     let la, lo, place, people = 0, spot = null;
     if (typed) {
-      const hit = (await lookUp(typed, 1))[0];
+      const hits = await lookUp(typed, 10, ctx.locale), big = hits.find(h => h.name === hits[0].name && h.population >= 50000);
+      const hit = hits[0]?.population >= 5000 ? hits[0] : big ?? hits[0]; // « Venise » est d'abord un village de Haute-Saône
       if (!hit) { ctx.state.data = null; ctx.state.missing = true; return; }
       la = hit.latitude; lo = hit.longitude; place = hit.name; people = hit.population ?? 0;
     } else {
       let here;
       try { here = await location.current({ maxAge: 600, precise: true, place: true }); } catch (e) { ctx.state.data = null; throw e; }
-      la = here.latitude; lo = here.longitude; place = here.place?.city ?? here.place?.name ?? "Ma position";
+      la = here.latitude; lo = here.longitude; place = here.place?.city ?? here.place?.name ?? "";
       const rough = here.accuracy > 300;
       for (const [decor, list, reach] of [["stade", STADIUMS, rough ? 0.7 : 0.4], ["gare", STATIONS, rough ? 0.45 : 0.25], ["aeroport", AIRPORTS, 2]]) { const name = spot ? null : nearest(list, la, lo, reach); if (name) spot = { decor, name }; }
     }
     const lat = la.toFixed(2), lon = lo.toFixed(2), key = lat + "," + lon, same = old && old.key === key;
+    const city = nearest(CITIES, la, lo, 0);
     let base = same ? old.base : null;
-    if (!base) try {
-      if (!typed && place !== "Ma position") people = (await lookUp(place, 10)).find(r => km(la, lo, r.latitude, r.longitude) < 20)?.population ?? 0;
+    if (!base && !city) try {
+      if (!typed && place) people = (await lookUp(place, 10, ctx.locale)).find(r => km(la, lo, r.latitude, r.longitude) < 20)?.population ?? 0;
       base = await decorOf(+lat, +lon, people);
     } catch (e) { console.log("décor: " + e.message); }
     const d = await ask("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
       + "&hourly=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5&temperature_unit=" + ctx.units.temperature, "forecast");
     ctx.state.missing = false;
     ctx.state.data = {
-      place: spot ? spot.name : place, key, base, decor: spot ? spot.decor : base ?? "campagne", zone: d.timezone,
+      place: spot ? spot.name : place, key, base, decor: spot ? spot.decor : city ?? base ?? "campagne", zone: d.timezone,
       hours: d.hourly.time.slice(0, 72).map((t, i) => ({ date: t.slice(0, 10), hour: +t.slice(11, 13), temp: d.hourly.temperature_2m[i], code: d.hourly.weather_code[i] ?? 0, wind: d.hourly.wind_speed_10m?.[i] ?? 0 })),
       days: d.daily.time.map((t, i) => ({ date: t, code: d.daily.weather_code[i] ?? 0, hi: d.daily.temperature_2m_max[i], lo: d.daily.temperature_2m_min[i], rise: d.daily.sunrise[i], set: d.daily.sunset[i] })),
     };
@@ -181,33 +221,33 @@ widget = {
     async today(ctx) { ctx.state.pick = null; },
     async refresh(ctx) { ctx.state.pick = null; await widget.load(ctx); },
   },
-  leftOut: { small: ["back", "refresh"] },
-  timeline(ctx) { const first = Math.ceil((ctx.now + 1000) / 3600000) * 3600000; return Array.from({ length: 5 }, (_, i) => ({ at: first + i * 3600000, state: {} })); },
+  leftOut: { small: ["back", "refresh"], medium: ["refresh"], large: ["refresh"], extraLarge: ["refresh"] },
+  timeline(ctx) { const first = Math.ceil((ctx.now + 1000) / 3600000) * 3600000; return Array.from({ length: ctx.family === "small" ? 5 : 2 }, (_, i) => ({ at: first + i * 3600000, state: {} })); },
   render(ctx) {
     const v = view(ctx);
     if (!v) return empty(ctx);
     const W = ctx.width, H = ctx.height, f = ctx.family;
-    if (f === "small") return root(v.ground, picture(v, "s", W, H), band(v, W, 113, H - 113),
+    if (f === "small") return root(v.ground, picture(v, "s", W, H), band(v, W, 108, H - 108),
       VStack({ align: "leading", spacing: 0, padding: { leading: 20, top: 20 }, width: W, frameAlign: "leading" }, degrees(v, ctx, 42)),
-      HStack({ spacing: 8, width: W, height: 32, offset: { y: H - 48 }, padding: { leading: 20, trailing: 16 } },
-        Button({ action: "today" }, VStack({ align: "leading", spacing: 0, height: 32, ...left(W - 76) }, txt(v.isNow ? v.d.place : v.at.hour + " h", 13, "semibold", { minScale: 0.7 }), txt(v.word === "Brume du matin" ? "Brume" : v.word, 13, "regular"))),
-        arrow(1, v, true)));
-    if (f === "medium") return root(v.ground, picture(v, "m", W, H), veil(v), band(v, W, 113, H - 113), heading(v, ctx, W, 17, 42),
-      HStack({ spacing: 8, width: W, height: 32, offset: { y: H - 48 }, padding: { horizontal: 16 } },
-        arrow(-1, v), hourKey(v, 56), bars(v, W - 32 - 56 - 96 - 32, 28), arrow(1, v), refresh()));
-    if (f === "large") return root(v.ground, big(ctx, v, W, H, 236));
+      bottom(W, H, 16, HStack({ spacing: 4, width: W, height: 36, padding: { leading: 20, trailing: 16 } },
+        Button({ action: "today" }, VStack({ align: "leading", spacing: 0, height: 36, ...left(W - 80) }, txt(v.isNow ? v.place : v.clock, 13, "semibold", { minScale: 0.7 }), txt(v.word, 13, "regular"))),
+        arrow(1, v, true))));
+    if (f === "medium") return root(v.ground, picture(v, "m", W, H), veil(v), band(v, W, 108, H - 108), heading(v, ctx, W, 17, 42),
+      bottom(W, H, 16, HStack({ spacing: 8, width: W, height: 36, padding: { horizontal: 16 } },
+        arrow(-1, v), hourKey(v, 56), bars(v, W - 32 - 56 - 104 - 24, 28), arrow(1, v))));
+    if (f === "large") return root(v.ground, ...big(ctx, v, W, H, 236));
     const days = v.d.days.slice(v.day);
-    const list = trailing => List({ id: "days", spacing: 0 }, Header({ height: 32, padding: { trailing } }, txt("Prochains jours", 17, "semibold", { maxWidth: "infinity", frameAlign: "leading" })), days.map(dayRow));
-    if (f === "extraWide") return root(v.ground, HStack({ align: "top", spacing: 0 }, big(ctx, v, W / 2, H, 236, false),
-      ZStack({ align: "topTrailing", width: W / 2, height: H, padding: 20 }, list(40), refresh())));
+    const list = trailing => List({ id: "days", spacing: 0 }, Header({ height: 32, padding: { trailing } }, txt(v.say.days, 17, "semibold", { maxWidth: "infinity", frameAlign: "leading" })), days.map(dayRow(ctx)));
+    if (f === "extraWide") return root(v.ground, HStack({ align: "top", spacing: 0 }, boxed(W / 2, H, big(ctx, v, W / 2, H, 236)),
+      ZStack({ align: "topTrailing", width: W / 2, height: H, padding: 20 }, list(0))));
     return root(v.ground, VStack({ spacing: 0, width: W, height: H },
-      big(ctx, v, W, 322, 214),
+      boxed(W, 322, big(ctx, v, W, 322, 214)),
       VStack({ width: W, height: H - 322, padding: { horizontal: 20, bottom: 16, top: 8 } }, list(0))));
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
-    circular: ctx => { const v = view(ctx); return VStack({ spacing: 0, label: v ? "Météo " + v.d.place : "Météo" }, Icon(!v ? "cloud" : v.cond === "rain" || v.cond === "storm" ? "cloud-rain" : v.phase === "night" ? "moon" : v.cond === "clear" ? "sun" : "cloud-sun", { font: 17, style: "fill" }), Text(v ? v.temp + "°" + unitOf(ctx) : "Météo", { font: 15, weight: "semibold", lineLimit: 1, minScale: 0.6 })); },
-    rectangular: ctx => { const v = view(ctx); return VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" }, Text(v ? v.d.place : "Météo", { font: 15, weight: "semibold", lineLimit: 1 }), Text(v ? v.temp + "°" + unitOf(ctx) + " à " + v.at.hour + " h" : "Pas encore chargée", { font: 15, lineLimit: 1 }), Text(v ? v.word : "Ouvrir Claude", { font: 15, lineLimit: 1 })); },
-    inline: ctx => { const v = view(ctx); return Text(v ? v.temp + "°" + unitOf(ctx) + " " + v.d.place : "Météo en route"); },
+    circular: ctx => { const v = view(ctx); return VStack({ spacing: 0, label: v ? "Météo " + v.place : "Météo" }, Icon(!v ? "cloud" : v.cond === "rain" || v.cond === "storm" ? "cloud-rain" : v.phase === "night" ? "moon" : v.cond === "clear" ? "sun" : "cloud-sun", { font: 17, style: "fill" }), Text(v ? v.temp + "°" + unitOf(ctx) : SAY[langOf(ctx)].weather, { font: 15, weight: "semibold", lineLimit: 1, minScale: 0.6 })); },
+    rectangular: ctx => { const v = view(ctx); return VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" }, Text(v ? v.place : SAY[langOf(ctx)].weather, { font: 15, weight: "semibold", lineLimit: 1 }), Text(v ? v.temp + "°" + unitOf(ctx) + " · " + v.clock : SAY[langOf(ctx)].loading, { font: 15, lineLimit: 1 }), Text(v ? v.word : "Claude", { font: 15, lineLimit: 1 })); },
+    inline: ctx => { const v = view(ctx); return Text(v ? v.temp + "°" + unitOf(ctx) + " " + v.place : SAY[langOf(ctx)].loading); },
   },
 };

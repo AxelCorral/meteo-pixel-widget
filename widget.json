@@ -1,8 +1,8 @@
 {
- "skill": "e73a1e9e.b2052510",
+ "skill": "e73a1e9e.541c228d",
  "harness": "1.1",
  "name": "Météo pixel",
- "prompt": "Widget météo en pixel art comme chatcn pixel-weather, sur ma localisation, avec un fond qui s'adapte à l'endroit où je suis : bord de mer, grande ville, montagne, campagne, stade, gare, aéroport, et la plage de Seignosse avec sa forêt. Il change avec l'heure et le temps",
+ "prompt": "Widget météo en pixel art comme chatcn pixel-weather, sur ma localisation, avec un fond qui s'adapte à l'endroit où je suis : bord de mer, grande ville, montagne, campagne, stade, gare, aéroport, désert, jungle, 20 grandes villes avec leurs monuments, et la plage de Seignosse avec sa forêt. Il change avec l'heure et le temps. Avec le choix de la langue",
  "look": {
   "level": 4,
   "style": "Pixel lake card",
@@ -15,7 +15,8 @@
  "hosts": [
   "geocoding-api.open-meteo.com",
   "api.open-meteo.com",
-  "widget-meteo-pixel.vercel.app"
+  "widget-meteo-pixel.vercel.app",
+  "power.larc.nasa.gov"
  ],
  "location": true,
  "settings": [],
